@@ -185,6 +185,12 @@ def main():
         # exit 0: geen faal-mails van GitHub elke 5 minuten zolang secrets ontbreken
         print("::warning::Ontbrekende secrets: " + ", ".join(missing) + " - scraper doet niets", flush=True)
         return 0
+    if os.environ.get("TEST_MAIL"):
+        urls = [u for u in LISTING_RE.findall(fetch(SITEMAP_URL)) if in_city(u)]
+        send_mail([{"title": "TEST - de scraper werkt", "price": "", "status": "",
+                    "details": f"Nu {len(urls)} woningen van REBO in {'/'.join(CITIES)} bekend.",
+                    "url": urls[0] if urls else ""}])
+        return 0
     run_for = int(os.environ.get("RUN_SECONDS", "0"))
     interval = int(os.environ.get("INTERVAL_SECONDS", "60"))
     end = time.time() + run_for
