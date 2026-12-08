@@ -1,0 +1,41 @@
+name: Rebo Utrecht huurwoningen
+
+# GitHub cron draait hooguit eens per 5 minuten (en vaak later). Daarom draait
+# één job ~5u45m en controleert hij zelf elke minuut. De cron zet steeds een
+# nieuwe run klaar; door de concurrency-groep wacht die tot de vorige klaar is,
+# zodat er (bijna) zonder onderbreking gecontroleerd wordt. Wachtende runs die
+# door een nieuwere worden vervangen verschijnen als "cancelled": dat is normaal.
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: rebo-scraper
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scraper.py
+            seen.json
+          sparse-checkout-cone-mode: false
+
+      - name: Scrape loop (elke minuut)
+        env:
+          DECODO_API_KEY: ${{ secrets.DECODO_API_KEY }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          CITIES: utrecht
+          RUN_SECONDS: "20700"
+          INTERVAL_SECONDS: "60"
+        run: python3 -u scraper.py
