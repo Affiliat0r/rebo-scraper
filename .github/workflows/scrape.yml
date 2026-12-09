@@ -1,10 +1,10 @@
 name: Rebo Utrecht huurwoningen
 
-# GitHub cron draait hooguit eens per 5 minuten (en vaak later). Daarom draait
-# één job ~5u45m en controleert hij zelf elke minuut. De cron zet steeds een
-# nieuwe run klaar; door de concurrency-groep wacht die tot de vorige klaar is,
-# zodat er (bijna) zonder onderbreking gecontroleerd wordt. Wachtende runs die
-# door een nieuwere worden vervangen verschijnen als "cancelled": dat is normaal.
+# Eén job draait ~5u45m en controleert zelf elke minuut. Vlak voor het einde
+# start hij zelf de volgende run (die wacht in de concurrency-rij), zodat er
+# zonder onderbreking gecontroleerd wordt. De cron is alleen een vangnet voor
+# als die keten ooit breekt; GitHub voert hem vaak met uren vertraging uit.
+# Wachtende runs die door een nieuwere worden vervangen staan als "cancelled".
 on:
   schedule:
     - cron: "*/5 * * * *"
@@ -21,6 +21,7 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write  # om zelf de volgende run te starten
 
 jobs:
   scrape:
@@ -37,6 +38,7 @@ jobs:
       - name: Scrape loop (elke minuut)
         env:
           DECODO_API_KEY: ${{ secrets.DECODO_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
