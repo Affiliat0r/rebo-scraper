@@ -1,6 +1,7 @@
 # Rebo-scraper: huurwoningen in Utrecht
 
-Een GitHub Action controleert elke minuut of er bij REBO een nieuwe woning in Utrecht is
+Een GitHub Action controleert elke minuut of er bij REBO een nieuwe woning in de gemeente Utrecht
+(Utrecht, De Meern, Vleuten, Haarzuilens) is
 bijgekomen. Zo ja, dan gaat er een mail naar de adressen in het secret `MAIL_TO`.
 
 ## Hoe het werkt

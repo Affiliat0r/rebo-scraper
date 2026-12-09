@@ -42,7 +42,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-          CITIES: utrecht
+          CITIES: utrecht,de meern,vleuten,haarzuilens  # gemeente Utrecht
           TEST_MAIL: ${{ inputs.testmail && '1' || '' }}
           RUN_SECONDS: "20700"
           INTERVAL_SECONDS: "60"
