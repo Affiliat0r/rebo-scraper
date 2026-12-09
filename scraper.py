@@ -165,10 +165,10 @@ def check(seen):
     urls = LISTING_RE.findall(sitemap)
     if len(urls) < 20:  # onverwachte inhoud: niets concluderen
         raise RuntimeError(f"sitemap bevat maar {len(urls)} woningen")
-    LATEST["gen"] = gen
     city = [u for u in urls if in_city(u)]
     log(f"{len(urls)} woningen, {len(city)} in {'/'.join(CITIES)} (sitemap {gen or '?'})")
     if seen is None:  # eerste run: huidige stand vastleggen, niet mailen
+        LATEST["gen"] = gen
         return {u: {"title": "", "gone": False} for u in city}, True, bool(gen)
     seen = dict(seen)
     changed = False
@@ -186,7 +186,13 @@ def check(seen):
     new = [u for u in city if u not in seen or seen[u]["gone"]]
     found = []
     for u in new:
-        d = listing_details(u)
+        try:
+            d = listing_details(u)
+        except Exception as e:
+            log(f"WARN: woningpagina niet op te halen ({e}), mail met gegevens uit de URL")
+            slug = re.sub(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}-", "", u.rsplit("/", 1)[1])
+            slug = slug.replace("-", " ").title()
+            d = {"title": slug, "url": u, "price": "", "status": "", "details": "", "rent": True}
         if u in seen:
             d["status"] = (d["status"] + " (opnieuw aangeboden)").strip()
         log(f"nieuw: {d['title']} | {d['price']} | {d['status']} | huur={d['rent']}")
@@ -195,7 +201,8 @@ def check(seen):
         if d["rent"]:
             found.append(d)
     if found:
-        send_mail(found)
+        send_mail(found)  # faalt dit, dan blijft alles onverwerkt en volgt over 1 min een nieuwe poging
+    LATEST["gen"] = gen
     return seen, changed, bool(gen)
 
 
