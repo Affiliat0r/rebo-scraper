@@ -59,6 +59,10 @@
   "gone": false,
   "title": ""
  },
+ "https://www.rebogroep.nl/aanbod/b6833df8-cb9b-451b-a212-8d57c4bfc4b5-vlechtdraadhof-19-3525-bs-utrecht": {
+  "gone": false,
+  "title": "Vlechtdraadhof 19, 3525 BS, Utrecht"
+ },
  "https://www.rebogroep.nl/aanbod/ba910c8e-a45d-4e0d-8041-8965871826e1-gerbrandyhof-14-3515-hb-utrecht": {
   "gone": false,
   "title": "Gerbrandyhof 14, 3515 HB, Utrecht"
@@ -68,7 +72,7 @@
   "title": ""
  },
  "https://www.rebogroep.nl/aanbod/c84cc26e-bc40-4976-9f14-bbad16a5e2f0-hickorylaan-256-3545-ct-utrecht": {
-  "gone": false,
+  "gone": true,
   "title": ""
  },
  "https://www.rebogroep.nl/aanbod/e05b0036-e42b-4457-878d-5ab0bc2a2cc8-diamantweg-67-3523-cm-utrecht": {
@@ -86,6 +90,10 @@
  "https://www.rebogroep.nl/aanbod/f18b9ca9-38c8-4c2c-b295-08b02405008b-gerbrandyhof-11-3515-hb-utrecht": {
   "gone": false,
   "title": ""
+ },
+ "https://www.rebogroep.nl/aanbod/ff5400e4-7c18-473f-8693-04b3f97b4c9c-vlechtdraadhof-131-3525-bs-utrecht": {
+  "gone": false,
+  "title": "Vlechtdraadhof 131, 3525 BS, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/un000004-luzernevlinder-33-3544dk-utrecht": {
   "gone": false,
