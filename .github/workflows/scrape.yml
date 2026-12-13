@@ -1,13 +1,14 @@
 name: Rebo Utrecht huurwoningen
 
-# Eén job draait ~5u45m en controleert zelf elke minuut. Vlak voor het einde
+# Eén job draait ~5u45m en controleert 1x per kwartier, 2 min na Rebo's
+# synchronisatie (:02/:17/:32/:47; 's nachts 01-07 uur alleen :02). Vlak voor het einde
 # start hij zelf de volgende run (die wacht in de concurrency-rij), zodat er
 # zonder onderbreking gecontroleerd wordt. De cron is alleen een vangnet voor
 # als die keten ooit breekt; GitHub voert hem vaak met uren vertraging uit.
 # Wachtende runs die door een nieuwere worden vervangen staan als "cancelled".
 on:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/30 * * * *"
   workflow_dispatch:
     inputs:
       testmail:
@@ -35,7 +36,7 @@ jobs:
             seen.json
           sparse-checkout-cone-mode: false
 
-      - name: Scrape loop (elke minuut)
+      - name: Scrape loop (1x per kwartier, na Rebo's synchronisatie)
         env:
           DECODO_API_KEY: ${{ secrets.DECODO_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
@@ -45,5 +46,4 @@ jobs:
           CITIES: utrecht,de meern,vleuten,haarzuilens  # gemeente Utrecht
           TEST_MAIL: ${{ inputs.testmail && '1' || '' }}
           RUN_SECONDS: "20700"
-          INTERVAL_SECONDS: "60"
         run: python3 -u scraper.py

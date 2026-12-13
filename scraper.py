@@ -19,6 +19,8 @@ import sys
 import time
 import urllib.error
 import urllib.request
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 from email.message import EmailMessage
 from html import unescape
 
@@ -28,9 +30,14 @@ SEEN_FILE = "seen.json"
 CITIES = [c.strip().lower() for c in os.environ.get("CITIES", "utrecht").split(",") if c.strip()]
 GONE_AFTER = 2 * 3600  # zo lang weg uit de sitemap = van de site gehaald
 ABSENT = {}  # url -> eerste moment dat hij ontbrak (alleen in geheugen)
-CDN_TTL = int(os.environ.get("CDN_TTL", "600"))  # cachetijd van Vercel (gemeten)
-CDN_MARGIN = 5  # seconden na verversing kijken
-CACHE = {"age": None, "at": 0.0}  # Age-header van het laatste opgehaalde bestand
+# Rebo zet woningen online via een synchronisatie om :00, :15, :30 en :45 (alle
+# lastmod-tijden in de sitemap vallen daarop, klaar binnen ~1,5 min). Daartussen
+# kan er niets nieuws verschijnen, dus kijken we 1x per kwartier, net erna.
+CHECK_MINUTES = [int(m) for m in os.environ.get("CHECK_MINUTES", "2,17,32,47").split(",")]
+# 's nachts (01:00-07:00) gebeurt er bijna niets: dan alleen op het eerste moment per uur
+NIGHT_HOURS = range(int(os.environ.get("NIGHT_FROM", "1")), int(os.environ.get("NIGHT_TO", "7")))
+TZ = ZoneInfo("Europe/Amsterdam")
+CACHE = {"age": None, "at": 0.0}  # Age-header van het laatste opgehaalde bestand (log)
 LATEST = {"gen": ""}  # generatietijd van de nieuwste verwerkte sitemap
 LISTING_RE = re.compile(r"<loc>(https://www\.rebogroep\.nl/aanbod/[^<]+)</loc>")
 
@@ -78,16 +85,15 @@ def _int(v):
         return None
 
 
-def next_check_at(interval):
-    """Vercel bewaart de sitemap precies CDN_TTL s in de cache (Age-header loopt
-    0..600 en springt dan terug). Daartussen kan er niets veranderen, dus kijken
-    we pas weer net nadat de cache ververst is. Zonder Age-header: elke minuut."""
-    age = CACHE["age"]
-    if age is None:
-        return time.time() + interval
-    if age >= CDN_TTL:  # verlopen kopie: verversing loopt, zo opnieuw kijken
-        return CACHE["at"] + 10
-    return CACHE["at"] + (CDN_TTL - age) + CDN_MARGIN
+def next_slot(after):
+    """Eerstvolgende controlemoment (epoch) na 'after', volgens CHECK_MINUTES en NIGHT_HOURS."""
+    t = datetime.fromtimestamp(after, TZ).replace(second=0, microsecond=0) + timedelta(minutes=1)
+    for _ in range(24 * 60 + 1):
+        minutes = CHECK_MINUTES[:1] if t.hour in NIGHT_HOURS else CHECK_MINUTES
+        if t.minute in minutes:
+            return t.timestamp()
+        t += timedelta(minutes=1)
+    raise RuntimeError("geen controlemoment gevonden")
 
 
 def in_city(url):
@@ -267,28 +273,25 @@ def main():
                     "url": urls[0] if urls else ""}])
         return 0
     run_for = int(os.environ.get("RUN_SECONDS", "0"))
-    interval = int(os.environ.get("INTERVAL_SECONDS", "60"))
     end = time.time() + run_for
     keepalive()
     seen = load_seen()
     dispatched = False
     while True:
-        start = time.time()
-        CACHE["age"] = None
-        try:
-            seen, changed, _ = check(seen)
-            next_at = next_check_at(interval)  # vóór save/mail: Age hoort bij de sitemap
-            if changed:
-                save_seen(seen)
-        except Exception as e:  # één fout mag de loop niet stoppen
-            log(f"ERROR: {type(e).__name__}: {e}")
-            next_at = start + interval
-        if not dispatched and next_at + 2 * interval > end:
+        next_at = next_slot(time.time())
+        if not dispatched and next_at > end - 120:
             dispatch_next()  # opvolger klaarzetten voordat deze run stopt
             dispatched = True
         if next_at > end:
             break
         time.sleep(max(0, next_at - time.time()))
+        CACHE["age"] = None
+        try:
+            seen, changed, _ = check(seen)
+            if changed:
+                save_seen(seen)
+        except Exception as e:  # één fout mag de loop niet stoppen
+            log(f"ERROR: {type(e).__name__}: {e}")
     return 0
 
 
