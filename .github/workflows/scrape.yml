@@ -8,7 +8,7 @@ name: Rebo Utrecht huurwoningen
 # Wachtende runs die door een nieuwere worden vervangen staan als "cancelled".
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "7 * * * *"  # vangnet, 1x per uur
   workflow_dispatch:
     inputs:
       testmail:

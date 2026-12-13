@@ -176,16 +176,19 @@ def dispatch_next():
     repo, ref, token = (os.environ.get(k) for k in ("GITHUB_REPOSITORY", "GITHUB_REF_NAME", "GITHUB_TOKEN"))
     if not (repo and ref and token):
         return
-    req = urllib.request.Request(
-        f"https://api.github.com/repos/{repo}/actions/workflows/scrape.yml/dispatches",
-        data=json.dumps({"ref": ref}).encode(),
-        headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
-    )
-    try:
-        urllib.request.urlopen(req, timeout=30).close()
-        log("volgende run gestart (wacht tot deze klaar is)")
-    except Exception as e:
-        log(f"WARN: volgende run starten mislukt: {e}")
+    for attempt in range(1, 4):  # een GitHub-hapering mag de keten niet breken
+        req = urllib.request.Request(
+            f"https://api.github.com/repos/{repo}/actions/workflows/scrape.yml/dispatches",
+            data=json.dumps({"ref": ref}).encode(),
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+        )
+        try:
+            urllib.request.urlopen(req, timeout=30).close()
+            log("volgende run gestart (wacht tot deze klaar is)")
+            return
+        except Exception as e:
+            log(f"WARN: volgende run starten mislukt (poging {attempt}): {e}")
+            time.sleep(10 * attempt)
 
 
 def keepalive():
