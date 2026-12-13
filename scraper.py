@@ -1,126 +1,79 @@
 #!/usr/bin/env python3
-"""Rebo huurwoningen-scraper (Utrecht) via de Decodo Web Data API.
+"""Rebo huurwoningen-scraper (gemeente Utrecht).
 
-Aanpak (zo goedkoop en snel mogelijk):
-  * elke minuut 1 verzoek: de sitemap van rebogroep.nl. Elke woning staat daar
-    als /aanbod/<uuid>-<straat>-<nr>-<postcode>-<plaats>, dus de plaats staat
-    in de URL en er is geen JavaScript-rendering nodig.
-  * alleen voor een NIEUWE URL in Utrecht wordt de woningpagina opgehaald
-    (huur of koop, prijs, status) en daarna gemaild.
+Bron: het CMS van Rebo (cms.rebogroep.nl), dezelfde JSON-API waaruit de website
+zelf het huuraanbod laadt. Die draait niet achter Vercel en heeft geen cache
+(Cache-Control: no-cache), dus de data is live en er is geen Decodo nodig.
 
+Elke minuut 1 klein verzoek (alleen de nodige velden). Een nieuwe woning in de
+gekozen plaatsen wordt gemaild en in seen.json opgeslagen.
 Alleen standaardbibliotheek: geen pip install, dus de job start in seconden.
 """
 import json
 import os
-import re
 import smtplib
 import subprocess
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
-from zoneinfo import ZoneInfo
 from email.message import EmailMessage
-from html import unescape
 
-SITEMAP_URL = "https://www.rebogroep.nl/nl-NL-sitemap.xml"
-DECODO_URL = "https://data.decodo.com/v1/scrape"
+CMS_URL = "https://cms.rebogroep.nl/api/collections/private_objects_rent_sale/entries"
+SITE = "https://www.rebogroep.nl"
+FIELDS = "id,title,url,city,rental_price,rental_price_type,surface_living,number_of_bedrooms,source_status,status_mapped"
 SEEN_FILE = "seen.json"
-CITIES = [c.strip().lower() for c in os.environ.get("CITIES", "utrecht").split(",") if c.strip()]
-GONE_AFTER = 2 * 3600  # zo lang weg uit de sitemap = van de site gehaald
+CITY_NAMES = [c.strip() for c in os.environ.get("CITIES", "Utrecht").split(",") if c.strip()]  # zoals in het CMS
+CITIES = [c.lower() for c in CITY_NAMES]
+GONE_AFTER = 2 * 3600  # zo lang weg uit het aanbod = van de site gehaald
 ABSENT = {}  # url -> eerste moment dat hij ontbrak (alleen in geheugen)
-# Rebo zet woningen online via een synchronisatie om :00, :15, :30 en :45 (alle
-# lastmod-tijden in de sitemap vallen daarop, klaar binnen ~1,5 min). Daartussen
-# kan er niets nieuws verschijnen, dus kijken we 1x per kwartier, net erna.
-CHECK_MINUTES = [int(m) for m in os.environ.get("CHECK_MINUTES", "2,17,32,47").split(",")]
-# 's nachts (01:00-07:00) gebeurt er bijna niets: dan alleen op het eerste moment per uur
-NIGHT_HOURS = range(int(os.environ.get("NIGHT_FROM", "1")), int(os.environ.get("NIGHT_TO", "7")))
-TZ = ZoneInfo("Europe/Amsterdam")
-CACHE = {"age": None, "at": 0.0}  # Age-header van het laatste opgehaalde bestand (log)
-LATEST = {"gen": ""}  # generatietijd van de nieuwste verwerkte sitemap
-LISTING_RE = re.compile(r"<loc>(https://www\.rebogroep\.nl/aanbod/[^<]+)</loc>")
+STATUS_NL = {"available": "Te huur", "rentedwithreservation": "Onder optie", "underoption": "Onder optie",
+             "rented": "Verhuurd", "sold": "Verkocht"}
 
 
 def log(*a):
     print(time.strftime("%H:%M:%S"), *a, flush=True)
 
 
-def fetch(url, tries=3, track=False):
-    """Haalt een pagina op via Decodo (zonder JS-rendering)."""
-    body = json.dumps({"url": url}).encode()
+def get_json(params, tries=3):
+    url = CMS_URL + "?" + urllib.parse.urlencode(params)
     for attempt in range(1, tries + 1):
-        req = urllib.request.Request(
-            DECODO_URL,
-            data=body,
-            headers={
-                "Authorization": "Bearer " + os.environ["DECODO_API_KEY"],
-                "Content-Type": "application/json",
-            },
-        )
+        req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "rebo-alert/1.0"})
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                res = json.load(r)["results"][0]
-            if res.get("status_code") == 200 and res.get("content"):
-                if track:
-                    CACHE["age"] = _int((res.get("headers") or {}).get("Age"))
-                    CACHE["at"] = time.time()
-                return res["content"]
-            err = f"doel gaf status {res.get('status_code')}"
-        except urllib.error.HTTPError as e:
-            err = f"Decodo HTTP {e.code}: {e.read()[:200]!r}"
-            if e.code in (401, 402, 403):
-                raise RuntimeError(err)  # sleutel/tegoed: opnieuw proberen heeft geen zin
-        except Exception as e:  # netwerk, timeout, kapotte JSON
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except Exception as e:  # netwerk, timeout, HTTP-fout, kapotte JSON
             err = f"{type(e).__name__}: {e}"
-        log(f"poging {attempt} voor {url} mislukt: {err}")
+        log(f"poging {attempt} mislukt: {err}")
         time.sleep(3 * attempt)
-    raise RuntimeError(f"ophalen mislukt: {url}")
+    raise RuntimeError("CMS niet bereikbaar")
 
 
-def _int(v):
-    try:
-        return int(v)
-    except (TypeError, ValueError):
-        return None
+def fetch_rentals():
+    """Huurwoningen in CITY_NAMES (het CMS filtert zelf), alleen de nodige velden: ~11 KB."""
+    items, page = [], 1
+    while True:
+        d = get_json({"filter[site:is]": "nl", "filter[type:is]": "rent", "filter[city:in]": "|".join(CITY_NAMES),
+                      "fields": FIELDS, "limit": 500, "page": page})
+        items += d.get("data", [])
+        meta = d.get("meta", {})
+        if page >= int(meta.get("last_page", 1) or 1):
+            return items
+        page += 1
 
 
-def next_slot(after):
-    """Eerstvolgende controlemoment (epoch) na 'after', volgens CHECK_MINUTES en NIGHT_HOURS."""
-    t = datetime.fromtimestamp(after, TZ).replace(second=0, microsecond=0) + timedelta(minutes=1)
-    for _ in range(24 * 60 + 1):
-        minutes = CHECK_MINUTES[:1] if t.hour in NIGHT_HOURS else CHECK_MINUTES
-        if t.minute in minutes:
-            return t.timestamp()
-        t += timedelta(minutes=1)
-    raise RuntimeError("geen controlemoment gevonden")
-
-
-def in_city(url):
-    return any(url.endswith("-" + c.replace(" ", "-")) for c in CITIES)
-
-
-def listing_details(url):
-    """Leest type, adres, status en prijs van de woningpagina (server-side HTML)."""
-    html = fetch(url)
-    text = re.sub(r"<(script|style|svg)[^>]*>.*?</\1>", "", html, flags=re.S)
-    text = unescape(re.sub(r"<[^>]+>", "|", text))
-    parts = [p.strip() for p in text.split("|") if p.strip()]
-    title = re.search(r"<title>([^<|]+)", html)
-    title = unescape(title.group(1)).strip() if title else url.rsplit("/", 1)[-1]
-    price = next((p for p in parts if p.startswith("€")), "")
-    status = next((p for p in parts if p in ("Te huur", "Onder optie", "Verhuurd", "Te koop", "Verkocht")), "")
-    is_sale = "Koop" in parts[:80] or status in ("Te koop", "Verkocht") or re.search(r"k\.k\.|v\.o\.n\.", price)
-    m2 = next((parts[i + 1] for i, p in enumerate(parts[:-1]) if p == "Oppervlakte"), "")
-    rooms = next((parts[i + 1] for i, p in enumerate(parts[:-1]) if p == "Slaapkamers"), "")
-    return {
-        "title": title,
-        "url": url,
-        "price": price,
-        "status": status,
-        "details": ", ".join(x for x in (m2 and f"{m2} woonoppervlak", rooms and f"{rooms} slaapkamer(s)") if x),
-        "rent": not is_sale,
-    }
+def describe(e):
+    status = e.get("status_mapped")
+    status = (status.get("label") or status.get("value")) if isinstance(status, dict) else ""
+    status = status or STATUS_NL.get((e.get("source_status") or "").lower(), e.get("source_status") or "")
+    price = e.get("rental_price")
+    price = f"€ {price:,.2f} {e.get('rental_price_type') or 'per maand'}".replace(",", "X").replace(".", ",").replace("X", ".") if price else ""
+    details = ", ".join(x for x in (
+        e.get("surface_living") and f"{e['surface_living']} m² woonoppervlak",
+        e.get("number_of_bedrooms") and f"{e['number_of_bedrooms']} slaapkamer(s)") if x)
+    return {"title": e.get("title") or e.get("url", ""), "url": SITE + (e.get("url") or ""),
+            "price": price, "status": status, "details": details}
 
 
 def load_seen():
@@ -181,56 +134,40 @@ def send_mail(items):
 
 
 def check(seen):
-    """Geeft (seen, gewijzigd, nieuwe_sitemapversie) terug."""
-    sitemap = fetch(SITEMAP_URL, track=True)
-    m = re.search(r"generated by .*? at (\S+)", sitemap)
-    gen = m.group(1) if m else ""
-    if gen and gen <= LATEST["gen"]:
-        # zelfde of oudere kopie (andere Vercel-server): niets nieuws te zien
-        log(f"sitemap {gen} niet nieuwer dan {LATEST['gen']}, overgeslagen (cache-age {CACHE['age']})")
-        return seen, False, False
-    urls = LISTING_RE.findall(sitemap)
-    if len(urls) < 20:  # onverwachte inhoud: niets concluderen
-        raise RuntimeError(f"sitemap bevat maar {len(urls)} woningen")
-    city = [u for u in urls if in_city(u)]
-    log(f"{len(urls)} woningen, {len(city)} in {'/'.join(CITIES)} (sitemap {gen or '?'}, cache-age {CACHE['age']})")
+    """Geeft (seen, gewijzigd) terug."""
+    rentals = fetch_rentals()
+    if not rentals:  # leeg antwoord (storing?): niets concluderen, niets als verdwenen markeren
+        raise RuntimeError("CMS gaf 0 huurwoningen")
+    city = {SITE + e["url"]: e for e in rentals if e.get("url") and (e.get("city") or "").strip().lower() in CITIES}
+    log(f"{len(city)} huurwoningen in {'/'.join(CITY_NAMES)}")
     if seen is None:  # eerste run: huidige stand vastleggen, niet mailen
-        LATEST["gen"] = gen
-        return {u: {"title": "", "gone": False} for u in city}, True, bool(gen)
+        return {u: {"title": e.get("title", ""), "gone": False} for u, e in city.items()}, True
     seen = dict(seen)
     changed = False
     now = time.time()
-    present = set(city)
-    # Woningen die lang uit de sitemap weg zijn, markeren als "gone": komen ze
+    # Woningen die lang uit het aanbod weg zijn, markeren als "gone": komen ze
     # later terug (opnieuw aangeboden), dan wordt er opnieuw gemaild.
     for u, v in seen.items():
-        if u in present:
+        if u in city:
             ABSENT.pop(u, None)
         elif not v["gone"] and now - ABSENT.setdefault(u, now) > GONE_AFTER:
             seen[u] = {**v, "gone": True}
             changed = True
             log(f"verdwenen: {v['title'] or u}")
-    new = [u for u in city if u not in seen or seen[u]["gone"]]
     found = []
-    for u in new:
-        try:
-            d = listing_details(u)
-        except Exception as e:
-            log(f"WARN: woningpagina niet op te halen ({e}), mail met gegevens uit de URL")
-            slug = re.sub(r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}-", "", u.rsplit("/", 1)[1])
-            slug = slug.replace("-", " ").title()
-            d = {"title": slug, "url": u, "price": "", "status": "", "details": "", "rent": True}
+    for u, e in city.items():
+        if u in seen and not seen[u]["gone"]:
+            continue
+        d = describe(e)
         if u in seen:
             d["status"] = (d["status"] + " (opnieuw aangeboden)").strip()
-        log(f"nieuw: {d['title']} | {d['price']} | {d['status']} | huur={d['rent']}")
+        log(f"nieuw: {d['title']} | {d['price']} | {d['status']}")
         seen[u] = {"title": d["title"], "gone": False}
-        changed = True
-        if d["rent"]:
-            found.append(d)
+        found.append(d)
     if found:
         send_mail(found)  # faalt dit, dan blijft alles onverwerkt en volgt over 1 min een nieuwe poging
-    LATEST["gen"] = gen
-    return seen, changed, bool(gen)
+        changed = True
+    return seen, changed
 
 
 def dispatch_next():
@@ -261,37 +198,38 @@ def keepalive():
 
 
 def main():
-    missing = [k for k in ("DECODO_API_KEY", "SMTP_USER", "SMTP_PASS", "MAIL_TO") if not os.environ.get(k)]
+    missing = [k for k in ("SMTP_USER", "SMTP_PASS", "MAIL_TO") if not os.environ.get(k)]
     if missing:
-        # exit 0: geen faal-mails van GitHub elke 5 minuten zolang secrets ontbreken
+        # exit 0: geen faal-mails van GitHub zolang secrets ontbreken
         print("::warning::Ontbrekende secrets: " + ", ".join(missing) + " - scraper doet niets", flush=True)
         return 0
     if os.environ.get("TEST_MAIL"):
-        urls = [u for u in LISTING_RE.findall(fetch(SITEMAP_URL)) if in_city(u)]
+        city = [e for e in fetch_rentals() if (e.get("city") or "").strip().lower() in CITIES]
         send_mail([{"title": "TEST - de scraper werkt", "price": "", "status": "",
-                    "details": f"Nu {len(urls)} woningen van REBO in {'/'.join(CITIES)} bekend.",
-                    "url": urls[0] if urls else ""}])
+                    "details": f"Nu {len(city)} huurwoningen van REBO in {'/'.join(CITIES)}.",
+                    "url": SITE + city[0]["url"] if city else SITE}])
         return 0
     run_for = int(os.environ.get("RUN_SECONDS", "0"))
+    interval = int(os.environ.get("INTERVAL_SECONDS", "60"))
     end = time.time() + run_for
     keepalive()
     seen = load_seen()
     dispatched = False
     while True:
-        next_at = next_slot(time.time())
-        if not dispatched and next_at > end - 120:
+        start = time.time()
+        try:
+            seen, changed = check(seen)
+            if changed:
+                save_seen(seen)
+        except Exception as e:  # één fout mag de loop niet stoppen
+            log(f"ERROR: {type(e).__name__}: {e}")
+        next_at = start + interval
+        if not dispatched and next_at + 2 * interval > end:
             dispatch_next()  # opvolger klaarzetten voordat deze run stopt
             dispatched = True
         if next_at > end:
             break
         time.sleep(max(0, next_at - time.time()))
-        CACHE["age"] = None
-        try:
-            seen, changed, _ = check(seen)
-            if changed:
-                save_seen(seen)
-        except Exception as e:  # één fout mag de loop niet stoppen
-            log(f"ERROR: {type(e).__name__}: {e}")
     return 0
 
 
