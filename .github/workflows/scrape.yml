@@ -1,7 +1,8 @@
-name: Rebo Utrecht huurwoningen
+name: Huurwoningen Utrecht (Rebo + ikwilhuren)
 
 # Eén job draait ~5u45m en vraagt elke minuut het huuraanbod op bij het CMS van
-# Rebo (live data, geen Decodo nodig). Vlak voor het einde
+# Rebo en het nieuwste aanbod van ikwilhuren.nu (beide live, geen Decodo nodig).
+# Vlak voor het einde
 # start hij zelf de volgende run (die wacht in de concurrency-rij), zodat er
 # zonder onderbreking gecontroleerd wordt. De cron is alleen een vangnet voor
 # als die keten ooit breekt; GitHub voert hem vaak met uren vertraging uit.
@@ -33,16 +34,18 @@ jobs:
         with:
           sparse-checkout: |
             scraper.py
+            ikwilhuren.py
             seen.json
+            seen_ikwilhuren.json
           sparse-checkout-cone-mode: false
 
-      - name: Scrape loop (elke minuut, Rebo-CMS)
+      - name: Scrape loop (elke minuut, Rebo-CMS + ikwilhuren.nu)
         env:
           GITHUB_TOKEN: ${{ github.token }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-          CITIES: Utrecht,De Meern,Vleuten,Haarzuilens  # gemeente Utrecht, spelling zoals in het CMS
+          CITIES: Utrecht,De Meern,Vleuten,Haarzuilens  # gemeente Utrecht (plaatsnamen zoals beide sites ze schrijven)
           TEST_MAIL: ${{ inputs.testmail && '1' || '' }}
           RUN_SECONDS: "20700"
           INTERVAL_SECONDS: "60"

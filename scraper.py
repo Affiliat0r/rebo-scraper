@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""Rebo huurwoningen-scraper (gemeente Utrecht).
+"""Huurwoningen-scraper (gemeente Utrecht): Rebo en ikwilhuren.nu.
 
-Bron: het CMS van Rebo (cms.rebogroep.nl), dezelfde JSON-API waaruit de website
+Rebo: het CMS van Rebo (cms.rebogroep.nl), dezelfde JSON-API waaruit de website
 zelf het huuraanbod laadt. Die draait niet achter Vercel en heeft geen cache
 (Cache-Control: no-cache), dus de data is live en er is geen Decodo nodig.
 
-Elke minuut 1 klein verzoek (alleen de nodige velden). Een nieuwe woning in de
-gekozen plaatsen wordt gemaild en in seen.json opgeslagen.
+ikwilhuren.nu (MVGM): zie ikwilhuren.py.
+
+Elke minuut per bron 1 klein verzoek. Een nieuwe woning in de gekozen plaatsen
+wordt gemaild en opgeslagen (Rebo: seen.json, ikwilhuren: seen_ikwilhuren.json).
 Alleen standaardbibliotheek: geen pip install, dus de job start in seconden.
 """
 import json
@@ -20,10 +22,13 @@ import urllib.parse
 import urllib.request
 from email.message import EmailMessage
 
+import ikwilhuren
+
 CMS_URL = "https://cms.rebogroep.nl/api/collections/private_objects_rent_sale/entries"
 SITE = "https://www.rebogroep.nl"
 FIELDS = "id,title,url,city,rental_price,rental_price_type,surface_living,number_of_bedrooms,source_status,status_mapped"
 SEEN_FILE = "seen.json"
+IKW_FILE = "seen_ikwilhuren.json"
 CITY_NAMES = [c.strip() for c in os.environ.get("CITIES", "Utrecht").split(",") if c.strip()]  # zoals in het CMS
 CITIES = [c.lower() for c in CITY_NAMES]
 GONE_AFTER = 2 * 3600  # zo lang weg uit het aanbod = van de site gehaald
@@ -76,11 +81,17 @@ def describe(e):
             "price": price, "status": status, "details": details}
 
 
-def load_seen():
+def load_json(path):
     try:
-        with open(SEEN_FILE) as f:
-            seen = json.load(f)
+        with open(path) as f:
+            return json.load(f)
     except FileNotFoundError:
+        return None
+
+
+def load_seen():
+    seen = load_json(SEEN_FILE)
+    if seen is None:
         return None
     # oud formaat {url: titel} -> {url: {"title": .., "gone": false}}
     return {u: v if isinstance(v, dict) else {"title": v, "gone": False} for u, v in seen.items()}
@@ -90,10 +101,10 @@ def git(*args, check=True):
     return subprocess.run(["git", *args], check=check, capture_output=True, text=True)
 
 
-def commit_and_push(message):
+def commit_and_push(message, path=SEEN_FILE):
     git("config", "user.name", "rebo-bot")
     git("config", "user.email", "rebo-bot@users.noreply.github.com")
-    git("add", SEEN_FILE)
+    git("add", path)
     if git("diff", "--cached", "--quiet", check=False).returncode == 0:
         git("commit", "--allow-empty", "-qm", message)
     else:
@@ -105,20 +116,20 @@ def commit_and_push(message):
     log("WARN: push mislukt")
 
 
-def save_seen(seen):
-    with open(SEEN_FILE, "w") as f:
-        json.dump(seen, f, indent=1, sort_keys=True)
+def save_seen(seen, path=SEEN_FILE):
+    with open(path, "w") as f:
+        json.dump(seen, f, indent=1, sort_keys=True, ensure_ascii=False)
         f.write("\n")
     if os.environ.get("GITHUB_ACTIONS"):
-        commit_and_push("Update seen.json")
+        commit_and_push(f"Update {path}", path)
 
 
-def send_mail(items):
+def send_mail(items, source="Rebo", intro="Nieuw bij REBO:"):
     user, pw = os.environ["SMTP_USER"], os.environ["SMTP_PASS"]
     to = [a.strip() for a in os.environ["MAIL_TO"].split(",") if a.strip()]
     n = len(items)
     msg = EmailMessage()
-    msg["Subject"] = f"Rebo: {n} nieuwe huurwoning{'en' if n > 1 else ''} in Utrecht" + (
+    msg["Subject"] = f"{source}: {n} nieuwe huurwoning{'en' if n > 1 else ''} in Utrecht" + (
         f" – {items[0]['title']}" if n == 1 else ""
     )
     msg["From"] = user
@@ -126,11 +137,11 @@ def send_mail(items):
     body = []
     for it in items:
         body.append("\n".join(x for x in (it["title"], it["price"], it["status"], it["details"], it["url"]) if x))
-    msg.set_content("Nieuw bij REBO:\n\n" + "\n\n".join(body) + "\n")
+    msg.set_content(intro + "\n\n" + "\n\n".join(body) + "\n")
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
         s.login(user, pw)
         s.send_message(msg)
-    log(f"mail verstuurd naar {len(to)} ontvangers: {n} woning(en)")
+    log(f"{source}: mail verstuurd naar {len(to)} ontvangers: {n} woning(en)")
 
 
 def check(seen):
@@ -168,6 +179,22 @@ def check(seen):
         send_mail(found)  # faalt dit, dan blijft alles onverwerkt en volgt over 1 min een nieuwe poging
         changed = True
     return seen, changed
+
+
+def check_ikw(seen):
+    """ikwilhuren.nu: nieuwste aanbod, zelf filteren op plaats. Geeft (seen, gewijzigd) terug."""
+    cards = ikwilhuren.fetch_newest()
+    city = [c for c in cards if c["city"].lower() in CITIES]
+    log(f"ikwilhuren: {len(cards)} nieuwste bekeken, {len(city)} in {'/'.join(CITY_NAMES)}")
+    if seen is None:  # geen state: huidige stand vastleggen, niet mailen
+        return {c["url"]: c["title"] for c in city}, True
+    found = [c for c in city if c["url"] not in seen]
+    for c in found:
+        log(f"ikwilhuren nieuw: {c['title']} | {c['place']} | {c['price']} | {c['status']}")
+    if not found:
+        return seen, False
+    send_mail(found, "ikwilhuren", "Nieuw bij ikwilhuren.nu (MVGM):")  # faalt dit: volgende minuut opnieuw
+    return {**seen, **{c["url"]: c["title"] for c in found}}, True
 
 
 def dispatch_next():
@@ -208,15 +235,20 @@ def main():
         return 0
     if os.environ.get("TEST_MAIL"):
         city = [e for e in fetch_rentals() if (e.get("city") or "").strip().lower() in CITIES]
+        newest = [c for c in ikwilhuren.fetch_newest() if c["city"].lower() in CITIES]
         send_mail([{"title": "TEST - de scraper werkt", "price": "", "status": "",
-                    "details": f"Nu {len(city)} huurwoningen van REBO in {'/'.join(CITIES)}.",
-                    "url": SITE + city[0]["url"] if city else SITE}])
+                    "details": f"Nu {len(city)} huurwoningen van REBO in {'/'.join(CITY_NAMES)}.",
+                    "url": SITE + city[0]["url"] if city else SITE},
+                   {"title": "ikwilhuren.nu wordt ook elke minuut gecontroleerd", "price": "", "status": "",
+                    "details": f"{len(newest)} van de nieuwste 30 woningen daar liggen in {'/'.join(CITY_NAMES)}.",
+                    "url": ikwilhuren.LIST_URL}], "TEST")
         return 0
     run_for = int(os.environ.get("RUN_SECONDS", "0"))
     interval = int(os.environ.get("INTERVAL_SECONDS", "60"))
     end = time.time() + run_for
     keepalive()
     seen = load_seen()
+    seen_ikw = load_json(IKW_FILE)
     dispatched = False
     while True:
         start = time.time()
@@ -225,7 +257,13 @@ def main():
             if changed:
                 save_seen(seen)
         except Exception as e:  # één fout mag de loop niet stoppen
-            log(f"ERROR: {type(e).__name__}: {e}")
+            log(f"ERROR Rebo: {type(e).__name__}: {e}")
+        try:
+            seen_ikw, changed = check_ikw(seen_ikw)
+            if changed:
+                save_seen(seen_ikw, IKW_FILE)
+        except Exception as e:  # los van Rebo: storing bij de ene bron raakt de andere niet
+            log(f"ERROR ikwilhuren: {type(e).__name__}: {e}")
         next_at = start + interval
         if not dispatched and next_at + 2 * interval > end:
             dispatch_next()  # opvolger klaarzetten voordat deze run stopt

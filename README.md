@@ -1,17 +1,21 @@
-# Rebo-scraper: huurwoningen in Utrecht
+# Huurwoningen-scraper Utrecht (Rebo + ikwilhuren.nu)
 
-Een GitHub Action controleert elke minuut of er bij REBO een nieuwe woning in de gemeente Utrecht
+Een GitHub Action controleert elke minuut of er bij REBO of ikwilhuren.nu (MVGM) een nieuwe woning in de gemeente Utrecht
 (Utrecht, De Meern, Vleuten, Haarzuilens) is
 bijgekomen. Zo ja, dan gaat er een mail naar de adressen in het secret `MAIL_TO`.
 
 ## Hoe het werkt
-- Bron: het CMS van Rebo (`cms.rebogroep.nl`), dezelfde JSON-API waaruit rebogroep.nl zelf het
+- Rebo: het CMS van Rebo (`cms.rebogroep.nl`), dezelfde JSON-API waaruit rebogroep.nl zelf het
   huuraanbod laadt. Die draait niet achter Vercel en heeft geen cache, dus de data is live. Er is
   geen Decodo of andere betaalde dienst nodig.
 - Elke minuut één klein verzoek (~11 KB): alleen huurwoningen in de plaatsen uit `CITIES`, alleen
   de velden die voor de mail nodig zijn. Een nieuwe woning wordt binnen ~1 minuut gemeld.
 - Woningen die al gemeld zijn staan in `seen.json`. De workflow commit dat bestand bij wijzigingen.
   Is een woning >2 uur uit het aanbod verdwenen en komt hij terug, dan volgt opnieuw een mail.
+- ikwilhuren.nu: de site heeft geen plaatsfilter via een gewone URL, maar zet het nieuwste aanbod
+  standaard bovenaan. Elke minuut wordt pagina 1 opgehaald (10 nieuwste woningen landelijk, ~11 KB
+  gzip) en zelf op plaats gefilterd. Zijn er meer dan 10 nieuwe tegelijk, dan bladert hij door.
+  Live data (Cloudflare cachet die pagina niet). Gemelde woningen staan in `seen_ikwilhuren.json`.
 - Eén job draait ~5u45m in een lus en start vlak voor het einde zelf de volgende run.
   De cron is alleen een vangnet. Omdat de repo publiek is, kost dat geen Actions-minuten.
 
