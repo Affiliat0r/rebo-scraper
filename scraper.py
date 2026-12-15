@@ -234,14 +234,13 @@ def main():
         print("::warning::Ontbrekende secrets: " + ", ".join(missing) + " - scraper doet niets", flush=True)
         return 0
     if os.environ.get("TEST_MAIL"):
-        city = [e for e in fetch_rentals() if (e.get("city") or "").strip().lower() in CITIES]
-        newest = [c for c in ikwilhuren.fetch_newest() if c["city"].lower() in CITIES]
-        send_mail([{"title": "TEST - de scraper werkt", "price": "", "status": "",
-                    "details": f"Nu {len(city)} huurwoningen van REBO in {'/'.join(CITY_NAMES)}.",
-                    "url": SITE + city[0]["url"] if city else SITE},
-                   {"title": "ikwilhuren.nu wordt ook elke minuut gecontroleerd", "price": "", "status": "",
-                    "details": f"{len(newest)} van de nieuwste 30 woningen daar liggen in {'/'.join(CITY_NAMES)}.",
-                    "url": ikwilhuren.LIST_URL}], "TEST")
+        # testmail in het echte ikwilhuren-formaat, met de nieuwste woning in de gekozen plaatsen
+        city = [c for c in ikwilhuren.fetch_newest() if c["city"].lower() in CITIES][:1]
+        if not city:
+            city = [{"title": "(geen woning in de nieuwste 30)", "price": "", "status": "", "details": "",
+                     "url": ikwilhuren.LIST_URL}]
+        city[0] = {**city[0], "title": "TEST - " + city[0]["title"]}
+        send_mail(city, "ikwilhuren", "TEST: zo ziet een melding van ikwilhuren.nu (MVGM) eruit:")
         return 0
     run_for = int(os.environ.get("RUN_SECONDS", "0"))
     interval = int(os.environ.get("INTERVAL_SECONDS", "60"))
