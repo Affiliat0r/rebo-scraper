@@ -16,6 +16,8 @@ bijgekomen. Zo ja, dan gaat er een mail naar de adressen in het secret `MAIL_TO`
   standaard bovenaan. Elke minuut wordt pagina 1 opgehaald (10 nieuwste woningen landelijk, ~11 KB
   gzip) en zelf op plaats gefilterd. Zijn er meer dan 10 nieuwe tegelijk, dan bladert hij door.
   Live data (Cloudflare cachet die pagina niet). Gemelde woningen staan in `seen_ikwilhuren.json`.
+- Werkt een bron een uur lang onafgebroken niet (site onbereikbaar, of opmaak gewijzigd zodat er
+  niets meer uit te lezen is), dan komt er één waarschuwingsmail, en een mail zodra hij weer werkt.
 - Eén job draait ~5u45m in een lus en start vlak voor het einde zelf de volgende run.
   De cron is alleen een vangnet. Omdat de repo publiek is, kost dat geen Actions-minuten.
 

@@ -88,6 +88,8 @@ def fetch_newest():
             if page == 1:
                 raise RuntimeError("ikwilhuren gaf 0 woningen (layout gewijzigd?)")
             break
+        if page == 1 and not any(_POSTCODE.match(c["place"]) for c in got):
+            raise RuntimeError("ikwilhuren: geen plaatsnamen meer te lezen (layout gewijzigd?)")
         cards += got
         known = any(c["url"] in TOP for c in got)
         if TOP and known:

@@ -31,6 +31,8 @@ SEEN_FILE = "seen.json"
 IKW_FILE = "seen_ikwilhuren.json"
 CITY_NAMES = [c.strip() for c in os.environ.get("CITIES", "Utrecht").split(",") if c.strip()]  # zoals in het CMS
 CITIES = [c.lower() for c in CITY_NAMES]
+ALERT_AFTER = 3600  # zo lang onafgebroken fouten bij een bron = waarschuwingsmail
+HEALTH = {}  # bron -> {"since": eerste fout, "warned": bool} (alleen in geheugen)
 GONE_AFTER = 2 * 3600  # zo lang weg uit het aanbod = van de site gehaald
 ABSENT = {}  # url -> eerste moment dat hij ontbrak (alleen in geheugen)
 STATUS_NL = {"available": "Te huur", "rentedwithreservation": "Onder optie", "underoption": "Onder optie",
@@ -124,24 +126,59 @@ def save_seen(seen, path=SEEN_FILE):
         commit_and_push(f"Update {path}", path)
 
 
-def send_mail(items, source="Rebo", intro="Nieuw bij REBO:"):
+def _send(subject, text):
     user, pw = os.environ["SMTP_USER"], os.environ["SMTP_PASS"]
     to = [a.strip() for a in os.environ["MAIL_TO"].split(",") if a.strip()]
-    n = len(items)
     msg = EmailMessage()
-    msg["Subject"] = f"{source}: {n} nieuwe huurwoning{'en' if n > 1 else ''} in Utrecht" + (
-        f" – {items[0]['title']}" if n == 1 else ""
-    )
+    msg["Subject"] = subject
     msg["From"] = user
     msg["To"] = ", ".join(to)
-    body = []
-    for it in items:
-        body.append("\n".join(x for x in (it["title"], it["price"], it["status"], it["details"], it["url"]) if x))
-    msg.set_content(intro + "\n\n" + "\n\n".join(body) + "\n")
+    msg.set_content(text)
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as s:
         s.login(user, pw)
         s.send_message(msg)
-    log(f"{source}: mail verstuurd naar {len(to)} ontvangers: {n} woning(en)")
+    return len(to)
+
+
+def send_mail(items, source="Rebo", intro="Nieuw bij REBO:"):
+    n = len(items)
+    subject = f"{source}: {n} nieuwe huurwoning{'en' if n > 1 else ''} in Utrecht" + (
+        f" – {items[0]['title']}" if n == 1 else ""
+    )
+    body = ["\n".join(x for x in (it["title"], it["price"], it["status"], it["details"], it["url"]) if x)
+            for it in items]
+    sent = _send(subject, intro + "\n\n" + "\n\n".join(body) + "\n")
+    log(f"{source}: mail verstuurd naar {sent} ontvangers: {n} woning(en)")
+
+
+def health(source, error=None, now=None):
+    """Bijhouden of een bron werkt. Na ALERT_AFTER onafgebroken fouten: 1 waarschuwingsmail;
+    werkt hij daarna weer: 1 herstelmail. Een mislukte waarschuwing wordt volgende minuut herhaald."""
+    now = now or time.time()
+    h = HEALTH.setdefault(source, {"since": None, "warned": False})
+    if error is None:
+        if h["warned"]:
+            try:
+                _send(f"Scraper: {source} werkt weer",
+                      f"{source} wordt weer normaal elke minuut gecontroleerd "
+                      f"(storing duurde {round((now - h['since']) / 60)} minuten).\n")
+                log(f"{source}: herstelmail verstuurd")
+            except Exception as e:
+                log(f"WARN: herstelmail mislukt: {e}")
+        h.update(since=None, warned=False)
+        return
+    h["since"] = h["since"] or now
+    if not h["warned"] and now - h["since"] >= ALERT_AFTER:
+        try:
+            _send(f"Scraper: {source} werkt al {round((now - h['since']) / 60)} minuten niet",
+                  f"De controle van {source} mislukt sinds {time.strftime('%H:%M UTC', time.gmtime(h['since']))}.\n"
+                  f"Laatste fout: {error}\n\n"
+                  "Zolang dit duurt, worden nieuwe woningen van deze bron niet gemeld. "
+                  "De andere bron werkt gewoon door. Je krijgt een mail zodra het weer werkt.\n")
+            h["warned"] = True
+            log(f"{source}: waarschuwingsmail verstuurd")
+        except Exception as e:
+            log(f"WARN: waarschuwingsmail mislukt: {e}")
 
 
 def check(seen):
@@ -255,14 +292,18 @@ def main():
             seen, changed = check(seen)
             if changed:
                 save_seen(seen)
+            health("Rebo")
         except Exception as e:  # één fout mag de loop niet stoppen
             log(f"ERROR Rebo: {type(e).__name__}: {e}")
+            health("Rebo", f"{type(e).__name__}: {e}")
         try:
             seen_ikw, changed = check_ikw(seen_ikw)
             if changed:
                 save_seen(seen_ikw, IKW_FILE)
+            health("ikwilhuren.nu")
         except Exception as e:  # los van Rebo: storing bij de ene bron raakt de andere niet
             log(f"ERROR ikwilhuren: {type(e).__name__}: {e}")
+            health("ikwilhuren.nu", f"{type(e).__name__}: {e}")
         next_at = start + interval
         if not dispatched and next_at + 2 * interval > end:
             dispatch_next()  # opvolger klaarzetten voordat deze run stopt
