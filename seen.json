@@ -5,11 +5,13 @@
  },
  "https://www.rebogroep.nl/aanbod/199663e3-3fec-41ce-9ae0-f772629e20c1-stockholmstraat-27-3543-kg-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "for_rent",
+  "title": "Stockholmstraat 27, 3543 KG, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/19c5d98e-00db-40a3-b374-d93aaf7e5028-beekoeverhof-2-3555-xx-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Beekoeverhof 2, 3555 XX, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/2e0f9d04-31bc-4a0c-8739-b6490bfdc4e2-lomanlaan-57-b-3526-xc-utrecht": {
   "gone": true,
@@ -17,19 +19,23 @@
  },
  "https://www.rebogroep.nl/aanbod/37e5c62d-a6d7-4b90-9268-4293abf43251-operettelaan-683-3543-br-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Operettelaan 683, 3543 BR, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/3a9c0358-f0ba-49ae-bd3c-ac507fa999d1-gerbrandyhof-160-3515-hb-utrecht": {
   "gone": false,
+  "status": "on_option",
   "title": "Gerbrandyhof 160, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/4403a128-418e-4e5f-9e67-746d447e6758-vlechtdraadhof-129-3525-bs-utrecht": {
   "gone": false,
+  "status": "for_rent",
   "title": "Vlechtdraadhof 129, 3525 BS, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/49ddbf85-2c04-4c14-a7bd-37e690ebb267-kandinskystraat-356-3544-nw-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Kandinskystraat 356, 3544 NW, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/53aacbbd-b0a0-4aa5-a7e7-13ed5753593d-eendrachtlaan-20-b-3526-lb-utrecht": {
   "gone": true,
@@ -37,46 +43,57 @@
  },
  "https://www.rebogroep.nl/aanbod/58aa6d4b-2a5d-40bc-b290-a9569e642702-amerikalaan-155-3526-vd-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "for_rent",
+  "title": "Amerikalaan 155, 3526 VD, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/5a71899c-1ea9-403a-8582-2bb8f185ee74-anna-blamanstraat-2-36-3544-kj-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Anna Blamanstraat 2 -36, 3544 KJ, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/6ae4ced9-7226-4423-b2eb-80e400a98dc4-pablo-picassostraat-478-3544-nx-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Pablo Picassostraat 478, 3544 NX, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/6aece363-d8bd-467e-832f-12ab28adc31a-hickorylaan-288-3545-ct-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Hickorylaan 288, 3545 CT, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/73ebca4a-7d97-4c0a-ac4e-625f4402480e-wf-hermansstraat-312-3544-kp-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "for_rent",
+  "title": "W.F. Hermansstraat 312, 3544 KP, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/988df8f9-c9dc-4cbb-9e2b-8f4294c06ff6-lomanlaan-91-d-3526-xc-utrecht": {
   "gone": false,
+  "status": "for_rent",
   "title": "Lomanlaan 91 D, 3526 XC, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/a3815f15-2a0b-410e-80be-a97ed27e3e86-ina-boudier-bakkerhof-94-3582-vx-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Ina Boudier-Bakkerhof 94, 3582 VX, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/a9d4c5d7-1885-4017-97cc-98d2866ebf78-oudenoord-280-3513-ev-utrecht": {
   "gone": false,
+  "status": "for_rent",
   "title": "Oudenoord 280, 3513 EV, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/b6833df8-cb9b-451b-a212-8d57c4bfc4b5-vlechtdraadhof-19-3525-bs-utrecht": {
   "gone": false,
+  "status": "for_rent",
   "title": "Vlechtdraadhof 19, 3525 BS, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/ba910c8e-a45d-4e0d-8041-8965871826e1-gerbrandyhof-14-3515-hb-utrecht": {
   "gone": false,
+  "status": "on_option",
   "title": "Gerbrandyhof 14, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/c02afb7e-d7ce-49fb-a4a5-3b848cfd1f3f-bisschop-tulpijndreef-117-3562-lh-utrecht": {
   "gone": false,
+  "status": "for_rent",
   "title": "Bisschop Tulpijndreef 117, 3562 LH, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/c2746329-6bc6-405d-b630-848f987f22e9-reykjavikstraat-502-3543-kb-utrecht": {
@@ -89,15 +106,18 @@
  },
  "https://www.rebogroep.nl/aanbod/df70d49c-ce23-46d6-8edb-1dc078d24f69-lomanlaan-91-e-3526-xc-utrecht": {
   "gone": false,
+  "status": "for_rent",
   "title": "Lomanlaan 91 E, 3526 XC, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/e05b0036-e42b-4457-878d-5ab0bc2a2cc8-diamantweg-67-3523-cm-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "for_rent",
+  "title": "Diamantweg 67, 3523 CM, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/e503b1a7-f1bf-46dc-91a5-852413f506cf-gerbrandyhof-163-3515-hb-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Gerbrandyhof 163, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/ec6320e4-87b0-4582-bea9-ccefd1147a47-eendrachtlaan-2-g-3526-lb-utrecht": {
   "gone": true,
@@ -105,26 +125,32 @@
  },
  "https://www.rebogroep.nl/aanbod/f18b9ca9-38c8-4c2c-b295-08b02405008b-gerbrandyhof-11-3515-hb-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "on_option",
+  "title": "Gerbrandyhof 11, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/ff5400e4-7c18-473f-8693-04b3f97b4c9c-vlechtdraadhof-131-3525-bs-utrecht": {
   "gone": false,
+  "status": "on_option",
   "title": "Vlechtdraadhof 131, 3525 BS, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/un000004-luzernevlinder-33-3544dk-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "reserved",
+  "title": "Luzernevlinder 33, 3544DK, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/un000015-hickorylaan-78-3545ct-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "reserved",
+  "title": "Hickorylaan 78, 3545CT, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/un000043-hickorylaan-134-3545ct-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "reserved",
+  "title": "Hickorylaan 134, 3545CT, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/un000085-hickorylaan-218-3545ct-utrecht": {
   "gone": false,
-  "title": ""
+  "status": "reserved",
+  "title": "Hickorylaan 218, 3545CT, Utrecht"
  }
 }
