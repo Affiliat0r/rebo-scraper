@@ -70,6 +70,14 @@ def fetch_rentals():
         page += 1
 
 
+def status_key(e):
+    """Vaste statuscode: for_rent, on_option, reserved, rented (labels kunnen wijzigen, codes niet)."""
+    sm = e.get("status_mapped")
+    key = sm.get("value") if isinstance(sm, dict) else ""
+    raw = (e.get("source_status") or "").strip().lower()
+    return key or {"available": "for_rent", "te huur": "for_rent"}.get(raw, raw)
+
+
 def describe(e):
     status = e.get("status_mapped")
     status = (status.get("label") or status.get("value")) if isinstance(status, dict) else ""
@@ -95,7 +103,7 @@ def load_seen():
     seen = load_json(SEEN_FILE)
     if seen is None:
         return None
-    # oud formaat {url: titel} -> {url: {"title": .., "gone": false}}
+    # oud formaat {url: titel} -> {url: {"title": .., "gone": false}}; "status" komt er vanzelf bij
     return {u: v if isinstance(v, dict) else {"title": v, "gone": False} for u, v in seen.items()}
 
 
@@ -189,7 +197,7 @@ def check(seen):
     city = {SITE + e["url"]: e for e in rentals if e.get("url") and (e.get("city") or "").strip().lower() in CITIES}
     log(f"{len(city)} huurwoningen in {'/'.join(CITY_NAMES)}")
     if seen is None:  # eerste run: huidige stand vastleggen, niet mailen
-        return {u: {"title": e.get("title", ""), "gone": False} for u, e in city.items()}, True
+        return {u: {"title": e.get("title", ""), "gone": False, "status": status_key(e)} for u, e in city.items()}, True
     seen = dict(seen)
     changed = False
     now = time.time()
@@ -204,13 +212,27 @@ def check(seen):
             log(f"verdwenen: {v['title'] or u}")
     found = []
     for u, e in city.items():
+        cur = status_key(e)
         if u in seen and not seen[u]["gone"]:
+            prev = seen[u].get("status")
+            if prev == cur:
+                continue
+            # status gewijzigd: alleen mailen als hij weer te huur is (bv. na "onder optie")
+            if prev and cur == "for_rent":
+                d = describe(e)
+                d["status"] = (d["status"] + " (weer beschikbaar)").strip()
+                log(f"weer beschikbaar: {d['title']} | {d['price']} | was {prev}")
+                found.append(d)
+            else:
+                log(f"status {seen[u]['title'] or u}: {prev or '?'} -> {cur}")
+            seen[u] = {**seen[u], "status": cur, "title": seen[u]["title"] or e.get("title", "")}
+            changed = True
             continue
         d = describe(e)
         if u in seen:
             d["status"] = (d["status"] + " (opnieuw aangeboden)").strip()
         log(f"nieuw: {d['title']} | {d['price']} | {d['status']}")
-        seen[u] = {"title": d["title"], "gone": False}
+        seen[u] = {"title": d["title"], "gone": False, "status": cur}
         found.append(d)
     if found:
         send_mail(found)  # faalt dit, dan blijft alles onverwerkt en volgt over 1 min een nieuwe poging

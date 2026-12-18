@@ -12,6 +12,8 @@ bijgekomen. Zo ja, dan gaat er een mail naar de adressen in het secret `MAIL_TO`
   de velden die voor de mail nodig zijn. Een nieuwe woning wordt binnen ~1 minuut gemeld.
 - Woningen die al gemeld zijn staan in `seen.json`. De workflow commit dat bestand bij wijzigingen.
   Is een woning >2 uur uit het aanbod verdwenen en komt hij terug, dan volgt opnieuw een mail.
+  Gaat een bekende woning weer naar "Te huur" (bijvoorbeeld na "Onder optie"), dan volgt een mail
+  met "(weer beschikbaar)".
 - ikwilhuren.nu: de site heeft geen plaatsfilter via een gewone URL, maar zet het nieuwste aanbod
   standaard bovenaan. Elke minuut wordt pagina 1 opgehaald (10 nieuwste woningen landelijk, ~11 KB
   gzip) en zelf op plaats gefilterd. Zijn er meer dan 10 nieuwe tegelijk, dan bladert hij door.
