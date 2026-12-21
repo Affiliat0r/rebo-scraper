@@ -72,7 +72,7 @@
   "title": "Lomanlaan 91 D, 3526 XC, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/a3815f15-2a0b-410e-80be-a97ed27e3e86-ina-boudier-bakkerhof-94-3582-vx-utrecht": {
-  "gone": false,
+  "gone": true,
   "status": "on_option",
   "title": "Ina Boudier-Bakkerhof 94, 3582 VX, Utrecht"
  },
@@ -115,7 +115,7 @@
   "title": "Diamantweg 67, 3523 CM, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/e503b1a7-f1bf-46dc-91a5-852413f506cf-gerbrandyhof-163-3515-hb-utrecht": {
-  "gone": false,
+  "gone": true,
   "status": "on_option",
   "title": "Gerbrandyhof 163, 3515 HB, Utrecht"
  },
