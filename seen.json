@@ -17,6 +17,11 @@
   "gone": true,
   "title": ""
  },
+ "https://www.rebogroep.nl/aanbod/35b18017-5ed7-4599-a79e-b173d758f8d5-gerbrandyhof-193-3515-hb-utrecht": {
+  "gone": false,
+  "status": "for_rent",
+  "title": "Gerbrandyhof 193, 3515 HB, Utrecht"
+ },
  "https://www.rebogroep.nl/aanbod/37e5c62d-a6d7-4b90-9268-4293abf43251-operettelaan-683-3543-br-utrecht": {
   "gone": false,
   "status": "on_option",
@@ -36,6 +41,11 @@
   "gone": false,
   "status": "on_option",
   "title": "Kandinskystraat 356, 3544 NW, Utrecht"
+ },
+ "https://www.rebogroep.nl/aanbod/4d668add-76d4-4d75-8c0f-227056bf7142-gerbrandyhof-286-3515-hb-utrecht": {
+  "gone": false,
+  "status": "for_rent",
+  "title": "Gerbrandyhof 286, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/53aacbbd-b0a0-4aa5-a7e7-13ed5753593d-eendrachtlaan-20-b-3526-lb-utrecht": {
   "gone": true,
