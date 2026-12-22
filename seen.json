@@ -1,4 +1,9 @@
 {
+ "https://www.rebogroep.nl/aanbod/026ecc1b-93ea-4c48-99be-42f2f49135cd-reykjavikstraat-586-3543-kb-utrecht": {
+  "gone": false,
+  "status": "for_rent",
+  "title": "Reykjavikstraat 586, 3543 KB, Utrecht"
+ },
  "https://www.rebogroep.nl/aanbod/12cbe0f4-5843-461d-8baa-f7158da9b350-eendrachtlaan-6-b-3526-lb-utrecht": {
   "gone": true,
   "title": ""
@@ -12,6 +17,11 @@
   "gone": false,
   "status": "on_option",
   "title": "Beekoeverhof 2, 3555 XX, Utrecht"
+ },
+ "https://www.rebogroep.nl/aanbod/2dea5cb7-19c2-497b-834f-d7bd0444ba4e-bisschop-tulpijndreef-55-3562-lh-utrecht": {
+  "gone": false,
+  "status": "for_rent",
+  "title": "Bisschop Tulpijndreef 55, 3562 LH, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/2e0f9d04-31bc-4a0c-8739-b6490bfdc4e2-lomanlaan-57-b-3526-xc-utrecht": {
   "gone": true,
