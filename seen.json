@@ -73,7 +73,7 @@
  },
  "https://www.rebogroep.nl/aanbod/58aa6d4b-2a5d-40bc-b290-a9569e642702-amerikalaan-155-3526-vd-utrecht": {
   "gone": false,
-  "status": "for_rent",
+  "status": "on_option",
   "title": "Amerikalaan 155, 3526 VD, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/5a71899c-1ea9-403a-8582-2bb8f185ee74-anna-blamanstraat-2-36-3544-kj-utrecht": {
@@ -93,7 +93,7 @@
  },
  "https://www.rebogroep.nl/aanbod/73ebca4a-7d97-4c0a-ac4e-625f4402480e-wf-hermansstraat-312-3544-kp-utrecht": {
   "gone": false,
-  "status": "for_rent",
+  "status": "on_option",
   "title": "W.F. Hermansstraat 312, 3544 KP, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/988df8f9-c9dc-4cbb-9e2b-8f4294c06ff6-lomanlaan-91-d-3526-xc-utrecht": {
@@ -141,7 +141,7 @@
  },
  "https://www.rebogroep.nl/aanbod/df70d49c-ce23-46d6-8edb-1dc078d24f69-lomanlaan-91-e-3526-xc-utrecht": {
   "gone": false,
-  "status": "for_rent",
+  "status": "on_option",
   "title": "Lomanlaan 91 E, 3526 XC, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/e05b0036-e42b-4457-878d-5ab0bc2a2cc8-diamantweg-67-3523-cm-utrecht": {
