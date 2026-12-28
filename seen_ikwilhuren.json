@@ -104,7 +104,7 @@
   "title": "Appartement Zijdebalenstraat 43"
  },
  "https://ikwilhuren.nu/object/utrecht-3513ga-123-david-van-mollemstraat-4397b04a069d9a09fc3fae9c3c07f757/": {
-  "free": null,
+  "free": false,
   "title": "Appartement David Van Mollemstraat 123"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-11-e-van-sijpesteijnkade-fea95355f170fd426b4fd12415b56182/": {
@@ -456,7 +456,7 @@
   "title": "Eengezinswoning Wapendragervlinder 13"
  },
  "https://ikwilhuren.nu/object/utrecht-3544dz-19-nachtvlinderplantsoen-4e74a7b38a0fa573f6a316029bffc86e/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Nachtvlinderplantsoen 19"
  },
  "https://ikwilhuren.nu/object/utrecht-3544dz-30-nachtvlinderplantsoen-1cb9cc76a00f3ac7c4840ae3854b37f6/": {
