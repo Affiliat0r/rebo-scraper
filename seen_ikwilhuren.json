@@ -368,7 +368,7 @@
   "title": "Appartement Herbert Kawanstraat 14"
  },
  "https://ikwilhuren.nu/object/utrecht-3543bj-2-herbert-kawanstraat-61c9825b06c7f09b8b12cbb8d67339b2/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Herbert Kawanstraat 2"
  },
  "https://ikwilhuren.nu/object/utrecht-3543eb-356-louis-armstronglaan-89fc2c8feda2e3046816991bdd2067ed/": {
@@ -408,7 +408,7 @@
   "title": "Eengezinswoning Lloyd Webberhof 20"
  },
  "https://ikwilhuren.nu/object/utrecht-3543eh-38-lloyd-webberhof-1d9bc3506ebb2a4b0f993b3415b32ac4/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Lloyd Webberhof 38"
  },
  "https://ikwilhuren.nu/object/utrecht-3543gr-103-sonny-rollinsstraat-0afefd1ad6ae11dab283c59b3ed9408b/": {
@@ -420,7 +420,7 @@
   "title": "Appartement Melissekade 13"
  },
  "https://ikwilhuren.nu/object/utrecht-3544ct-34-melissekade-2980a69b3492e10b0a47b9d1bc55cc9e/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Melissekade 34"
  },
  "https://ikwilhuren.nu/object/utrecht-3544ct-52-melissekade-b3ffa4a240f488faf3faf1dd8fa1bbed/": {
