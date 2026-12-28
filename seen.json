@@ -33,7 +33,7 @@
   "title": "Gerbrandyhof 193, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/37e5c62d-a6d7-4b90-9268-4293abf43251-operettelaan-683-3543-br-utrecht": {
-  "gone": false,
+  "gone": true,
   "status": "on_option",
   "title": "Operettelaan 683, 3543 BR, Utrecht"
  },
@@ -48,7 +48,7 @@
   "title": "Gerbrandyhof 160, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/4403a128-418e-4e5f-9e67-746d447e6758-vlechtdraadhof-129-3525-bs-utrecht": {
-  "gone": false,
+  "gone": true,
   "status": "on_option",
   "title": "Vlechtdraadhof 129, 3525 BS, Utrecht"
  },
@@ -72,7 +72,7 @@
   "title": "Middenburcht 69, 3452 MS, Vleuten"
  },
  "https://www.rebogroep.nl/aanbod/58aa6d4b-2a5d-40bc-b290-a9569e642702-amerikalaan-155-3526-vd-utrecht": {
-  "gone": false,
+  "gone": true,
   "status": "on_option",
   "title": "Amerikalaan 155, 3526 VD, Utrecht"
  },
@@ -117,7 +117,7 @@
   "title": "Oudenoord 280, 3513 EV, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/b6833df8-cb9b-451b-a212-8d57c4bfc4b5-vlechtdraadhof-19-3525-bs-utrecht": {
-  "gone": false,
+  "gone": true,
   "status": "on_option",
   "title": "Vlechtdraadhof 19, 3525 BS, Utrecht"
  },
@@ -169,7 +169,7 @@
   "title": "Gerbrandyhof 11, 3515 HB, Utrecht"
  },
  "https://www.rebogroep.nl/aanbod/ff5400e4-7c18-473f-8693-04b3f97b4c9c-vlechtdraadhof-131-3525-bs-utrecht": {
-  "gone": false,
+  "gone": true,
   "status": "on_option",
   "title": "Vlechtdraadhof 131, 3525 BS, Utrecht"
  },
