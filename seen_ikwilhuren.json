@@ -268,15 +268,15 @@
   "title": "Appartement Europaplein 1226"
  },
  "https://ikwilhuren.nu/object/utrecht-3526wz-1289-europaplein-45115ada76bdf7963cb94d697279d6f9/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Europaplein 1289"
  },
  "https://ikwilhuren.nu/object/utrecht-3531ck-26-j-kanaalstraat-ede67d462918feee298c091fe210dc50/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Kanaalstraat 26 J"
  },
  "https://ikwilhuren.nu/object/utrecht-3531ck-30-b-kanaalstraat-f48d7ffd26a9b28c63a7b0a7bd7c2013/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Kanaalstraat 30 B"
  },
  "https://ikwilhuren.nu/object/utrecht-3531ck-34-c-kanaalstraat-40c6c0e2305b43cd03d59bf58903212a/": {
@@ -496,7 +496,7 @@
   "title": "Eengezinswoning Eerste Westerparklaan 55"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-1-nijenoord-231d740d8982733a693afbb556510f84/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Nijenoord 1"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-11-nijenoord-070d3aa98ee6a93c960f5d2818d09edc/": {
@@ -528,7 +528,7 @@
   "title": "Appartement Nijenoord 67"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-73-nijenoord-f36c04e457f067c0a6bbfe69f9a99322/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Nijenoord 73"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-79-nijenoord-14c858d952d5069583b499df9d6840cb/": {
