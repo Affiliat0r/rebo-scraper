@@ -308,7 +308,7 @@
   "title": "Appartement Schonberglaan 219"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jz-126-rachmaninoffplantsoen-96260699de7bfd9ebf4781eac8cb87d9/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Rachmaninoffplantsoen 126"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jz-191-rachmaninoffplantsoen-78280fbc9e3e3e0c5dbab7b17816732e/": {
@@ -492,7 +492,7 @@
   "title": "Appartement Houtrakgracht 330"
  },
  "https://ikwilhuren.nu/object/utrecht-3544vs-55-eerste-westerparklaan-0924e4ae852eac889de2e13f49a81720/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Eerste Westerparklaan 55"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-1-nijenoord-231d740d8982733a693afbb556510f84/": {
