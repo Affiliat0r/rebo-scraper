@@ -24,7 +24,7 @@
   "title": "Appartement Vredenburgplein 36"
  },
  "https://ikwilhuren.nu/object/utrecht-3512ab-120-vinkenburgstraat-ca41ff6c88f95dc82086b4958914c5f3/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Vinkenburgstraat 120"
  },
  "https://ikwilhuren.nu/object/utrecht-3512ab-132-vinkenburgstraat-7a92cd0189cf712ef6cbee2f1db8ad5b/": {
@@ -632,7 +632,7 @@
   "title": "Eengezinswoning Oldenburgerstraat 29"
  },
  "https://ikwilhuren.nu/object/utrecht-3573sj-45-oldenburgerstraat-4f788240bff12c162dcd81a1113c4134/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Oldenburgerstraat 45"
  },
  "https://ikwilhuren.nu/object/utrecht-3573sl-62-haflingerstraat-c17bf88a69e8724374a530b44415676c/": {
