@@ -244,7 +244,7 @@
   "title": "Appartement Twellosebeeklaan 150"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dv-168-twellosebeeklaan-784f4ad4bd0589a0e336be98698364c0/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Twellosebeeklaan 168"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dv-92-twellosebeeklaan-87824fb2c6e480eecac08a630e5d1d02/": {
@@ -312,7 +312,7 @@
   "title": "Appartement Rachmaninoffplantsoen 126"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jz-191-rachmaninoffplantsoen-78280fbc9e3e3e0c5dbab7b17816732e/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Rachmaninoffplantsoen 191"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jz-199-rachmaninoffplantsoen-5255a729e69aeb62a9d6ba94bacf4762/": {
@@ -524,7 +524,7 @@
   "title": "Appartement Nijenoord 45"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-67-nijenoord-3d8e7a87b607911c63407c0335de64ec/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Nijenoord 67"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-73-nijenoord-f36c04e457f067c0a6bbfe69f9a99322/": {
@@ -628,7 +628,7 @@
   "title": "Appartement Oldenburgerstraat 101"
  },
  "https://ikwilhuren.nu/object/utrecht-3573sj-29-oldenburgerstraat-61f2be334d57098a7a5ef0ed826d9ccd/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Oldenburgerstraat 29"
  },
  "https://ikwilhuren.nu/object/utrecht-3573sj-45-oldenburgerstraat-4f788240bff12c162dcd81a1113c4134/": {
