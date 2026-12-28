@@ -132,7 +132,7 @@
   "title": "Appartement Van Sijpesteijnkade 19 A"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-215-van-sijpesteijnkade-a0c736e0faba593dc13fdce56a5b861e/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Van Sijpesteijnkade 215"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-271-van-sijpesteijnkade-d4e0094d0f98c4ccd0731a6f693775bf/": {
@@ -208,8 +208,12 @@
   "title": "Appartement Twellosebeeklaan 157"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dr-183-twellosebeeklaan-03cfe586223c769d57a7e4bd4a81aebe/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Twellosebeeklaan 183"
+ },
+ "https://ikwilhuren.nu/object/utrecht-3521dr-249-twellosebeeklaan-da7329397aff1d34244cb7205dabc6a8/": {
+  "free": false,
+  "title": "Appartement Twellosebeeklaan 249"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dr-255-twellosebeeklaan-15ba0612172be52428bb2ab0c9a71bff/": {
   "free": true,
@@ -388,7 +392,7 @@
   "title": "Appartement Musicallaan 325"
  },
  "https://ikwilhuren.nu/object/utrecht-3543ed-365-musicallaan-10a03ead249597260b885118dc3c1f76/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Musicallaan 365"
  },
  "https://ikwilhuren.nu/object/utrecht-3543ed-447-musicallaan-3b357aee362d40c127c86512dfcb5d86/": {
@@ -500,7 +504,7 @@
   "title": "Appartement Nijenoord 11"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-117-nijenoord-2e4de00b6765274b594606910066b9b0/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Nijenoord 117"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-119-nijenoord-8a96377b42677b89230afb51eb27e678/": {
