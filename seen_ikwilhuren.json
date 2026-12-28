@@ -252,7 +252,7 @@
   "title": "Appartement Twellosebeeklaan 92"
  },
  "https://ikwilhuren.nu/object/utrecht-3525ab-87-e-t-goylaan-c6a44962084697d1b06d92b2e73c7536/": {
-  "free": null,
+  "free": false,
   "title": "Appartement 't Goylaan 87 E"
  },
  "https://ikwilhuren.nu/object/utrecht-3525ab-89-c-t-goylaan-7e19c4ba33ca35271238a4f61e9733fa/": {
@@ -476,7 +476,7 @@
   "title": "Appartement Hogeweide 352"
  },
  "https://ikwilhuren.nu/object/utrecht-3544pw-380-hogeweide-b39f06cfaddca85c3a96bd7e12fc8306/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Hogeweide 380"
  },
  "https://ikwilhuren.nu/object/utrecht-3544px-400-hogeweide-148cbfe762dd5cf7d75fcf8975ebb707/": {
@@ -564,11 +564,11 @@
   "title": "Eengezinswoning Cornelis Roobolstraat 44"
  },
  "https://ikwilhuren.nu/object/utrecht-3555xv-24-goudesteinlaan-fefe66c59a0bb23a7b06f88c5a4f137a/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Goudesteinlaan 24"
  },
  "https://ikwilhuren.nu/object/utrecht-3555xv-28-goudesteinlaan-2aee0356943d4be50cb8a5e1f3ab1581/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Goudesteinlaan 28"
  },
  "https://ikwilhuren.nu/object/utrecht-3555xv-40-goudesteinlaan-e31244e15769e4394d930a08ed891eb0/": {
