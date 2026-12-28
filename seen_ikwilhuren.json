@@ -76,7 +76,7 @@
   "title": "Appartement Korenschoofstraat 33"
  },
  "https://ikwilhuren.nu/object/utrecht-3513de-57-korenschoofstraat-5f923d42fc2e18b15c6beea81562aa24/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Korenschoofstraat 57"
  },
  "https://ikwilhuren.nu/object/utrecht-3513de-81-korenschoofstraat-740b7aba556923c5f066acd09a8d43c5/": {
@@ -228,7 +228,7 @@
   "title": "Appartement Twellosebeeklaan 10"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dt-28-twellosebeeklaan-70cd660d41581141c06edde35ef67ff2/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Twellosebeeklaan 28"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dt-34-twellosebeeklaan-7ccad2f9e5b2548c08f7fbb663c203d7/": {
@@ -288,7 +288,7 @@
   "title": "Appartement Shakespearehof 29"
  },
  "https://ikwilhuren.nu/object/utrecht-3533cz-36-shakespearehof-2f1e937415eb4cb0414230d85dbaca04/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Shakespearehof 36"
  },
  "https://ikwilhuren.nu/object/utrecht-3533cz-59-shakespearehof-9ca627457c7794084bd7aa7ca502fbce/": {
@@ -432,7 +432,7 @@
   "title": "Appartement Melissekade 260"
  },
  "https://ikwilhuren.nu/object/utrecht-3544cx-271-melissekade-703fecf548a6a28148b0a22163723c8e/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Melissekade 271"
  },
  "https://ikwilhuren.nu/object/utrecht-3544db-355-vuurvlindersingel-b5b57961ba2e14f3db08fee97db1bd0f/": {
@@ -620,7 +620,7 @@
   "title": "Appartement Eykmanlaan 305"
  },
  "https://ikwilhuren.nu/object/utrecht-3573sj-101-oldenburgerstraat-a2c5d6c9cc39e4ce2afa6255aa9b621e/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Oldenburgerstraat 101"
  },
  "https://ikwilhuren.nu/object/utrecht-3573sj-29-oldenburgerstraat-61f2be334d57098a7a5ef0ed826d9ccd/": {
