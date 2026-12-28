@@ -320,7 +320,7 @@
   "title": "Appartement Rachmaninoffplantsoen 199"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jz-222-rachmaninoffplantsoen-937faa460edefdd5acd2949a81116ca0/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Rachmaninoffplantsoen 222"
  },
  "https://ikwilhuren.nu/object/utrecht-3534bj-43-cab-rondom-31da02e5a66593debe7cb53b67405d4b/": {
@@ -488,7 +488,7 @@
   "title": "Appartement Hogeweide 402"
  },
  "https://ikwilhuren.nu/object/utrecht-3544sg-330-houtrakgracht-2d1816971ba3a5e76b24738e4a429213/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Houtrakgracht 330"
  },
  "https://ikwilhuren.nu/object/utrecht-3544vs-55-eerste-westerparklaan-0924e4ae852eac889de2e13f49a81720/": {
@@ -592,7 +592,7 @@
   "title": "Taagdreef 118 H"
  },
  "https://ikwilhuren.nu/object/utrecht-3561xa-94-vader-rijndreef-e850b3274a9b15fcdfb6622b880c2d64/": {
-  "free": null,
+  "free": false,
   "title": "Vader Rijndreef 94"
  },
  "https://ikwilhuren.nu/object/utrecht-3561xk-16-camera-obscuradreef-9a25549ada7bd4346691f2dd0440852f/": {
