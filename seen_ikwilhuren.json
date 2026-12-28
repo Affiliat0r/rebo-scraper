@@ -124,7 +124,7 @@
   "title": "Appartement Van Sijpesteijnkade 17 H"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-189-van-sijpesteijnkade-ef79bb61089585a03611cdbb38248236/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Van Sijpesteijnkade 189"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-19-a-van-sijpesteijnkade-5b6618eb1efa761607769e2c58eabc89/": {
@@ -160,7 +160,7 @@
   "title": "Appartement Rolderdiephof 17"
  },
  "https://ikwilhuren.nu/object/utrecht-3521da-5-rolderdiephof-b2afd0a09d5cbd6b7c927af50f463e14/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Rolderdiephof 5"
  },
  "https://ikwilhuren.nu/object/utrecht-3521da-6-rolderdiephof-6499f7919b4638b220a60040111a326d/": {
@@ -284,7 +284,7 @@
   "title": "Appartement Shakespearehof 24"
  },
  "https://ikwilhuren.nu/object/utrecht-3533cz-29-shakespearehof-fa52aa6a996772dc645c0915dcb1d9be/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Shakespearehof 29"
  },
  "https://ikwilhuren.nu/object/utrecht-3533cz-36-shakespearehof-2f1e937415eb4cb0414230d85dbaca04/": {
@@ -464,7 +464,7 @@
   "title": "Appartement Parkzichtlaan 336 A"
  },
  "https://ikwilhuren.nu/object/utrecht-3544pw-316-hogeweide-3767d0d2c2f236b638d36041d716d4ce/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Hogeweide 316"
  },
  "https://ikwilhuren.nu/object/utrecht-3544pw-352-hogeweide-9fb56c4c04c5add744bee609ff634963/": {
@@ -644,7 +644,7 @@
   "title": "Appartement Voor de Burchten 232"
  },
  "https://ikwilhuren.nu/object/vleuten-3452mb-244-voor-de-burchten-9ee2f6854a62f360094aa46d9ae50b75/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Voor de Burchten 244"
  }
 }
