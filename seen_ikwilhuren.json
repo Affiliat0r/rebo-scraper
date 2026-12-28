@@ -40,7 +40,7 @@
   "title": "Appartement Vinkenburgstraat 178"
  },
  "https://ikwilhuren.nu/object/utrecht-3512ab-40-vinkenburgstraat-f92be95ccb22089bd731d58a6f40279f/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Vinkenburgstraat 40"
  },
  "https://ikwilhuren.nu/object/utrecht-3512ab-44-vinkenburgstraat-fed3595d299bd7b9e530063bd55458f2/": {
@@ -128,7 +128,7 @@
   "title": "Appartement Van Sijpesteijnkade 189"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-19-a-van-sijpesteijnkade-5b6618eb1efa761607769e2c58eabc89/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Van Sijpesteijnkade 19 A"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-215-van-sijpesteijnkade-a0c736e0faba593dc13fdce56a5b861e/": {
