@@ -23,6 +23,8 @@ bijgekomen. Zo ja, dan gaat er een mail naar de adressen in het secret `MAIL_TO`
   niets meer uit te lezen is), dan komt er één waarschuwingsmail, en een mail zodra hij weer werkt.
 - Eén job draait ~5u45m in een lus en start vlak voor het einde zelf de volgende run.
   De cron is alleen een vangnet. Omdat de repo publiek is, kost dat geen Actions-minuten.
+- Wordt een run geannuleerd of mislukt hij, dan start de job `herstel` meteen een nieuwe. "Cancel" is dus
+  een herstart. Echt stoppen: Actions → deze workflow → "Disable workflow".
 
 ## Secrets (Settings → Secrets and variables → Actions)
 | Naam | Waarde |

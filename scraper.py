@@ -281,10 +281,11 @@ def dispatch_next():
         try:
             urllib.request.urlopen(req, timeout=30).close()
             log("volgende run gestart (wacht tot deze klaar is)")
-            return
+            return True
         except Exception as e:
             log(f"WARN: volgende run starten mislukt (poging {attempt}): {e}")
             time.sleep(10 * attempt)
+    return False
 
 
 def keepalive():
@@ -317,7 +318,7 @@ def main():
     keepalive()
     seen = load_seen()
     seen_ikw = load_json(IKW_FILE)
-    dispatched = False
+    dispatched, handover = False, None
     while True:
         start = time.time()
         try:
@@ -338,12 +339,12 @@ def main():
             health("ikwilhuren.nu", f"{type(e).__name__}: {e}")
         next_at = start + interval
         if not dispatched and next_at + 2 * interval > end:
-            dispatch_next()  # opvolger klaarzetten voordat deze run stopt
+            handover = dispatch_next()  # opvolger klaarzetten voordat deze run stopt
             dispatched = True
         if next_at > end:
             break
         time.sleep(max(0, next_at - time.time()))
-    return 0
+    return 1 if handover is False else 0  # 1: de job "herstel" start dan de volgende run
 
 
 if __name__ == "__main__":

@@ -50,3 +50,33 @@ jobs:
           RUN_SECONDS: "20700"
           INTERVAL_SECONDS: "60"
         run: python3 -u scraper.py
+
+  # Is de run geannuleerd of mislukt, dan heeft hij geen opvolger klaargezet: start er
+  # hier een. Alleen als er nog geen andere run loopt of wacht (anders ontstaat een lus).
+  # De scraper echt stoppen: Actions -> deze workflow -> "Disable workflow".
+  herstel:
+    needs: scrape
+    if: ${{ always() && !inputs.testmail && needs.scrape.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Nieuwe run starten na uitval
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.ref_name }}
+          RESULT: ${{ needs.scrape.result }}
+        run: |
+          echo "scrape: $RESULT"
+          if [ "$RESULT" = failure ]; then sleep 120; fi
+          for i in 1 2 3 4 5; do
+            if n=$(gh api "repos/$REPO/actions/workflows/scrape.yml/runs?per_page=20" \
+                 --jq "[.workflow_runs[] | select(.id != $GITHUB_RUN_ID and .status != \"completed\")] | length"); then
+              if [ "$n" -gt 0 ]; then echo "er staat al een run klaar"; exit 0; fi
+              if gh api -X POST "repos/$REPO/actions/workflows/scrape.yml/dispatches" -f ref="$REF"; then
+                echo "nieuwe run gestart"; exit 0
+              fi
+            fi
+            sleep $((i * 10))
+          done
+          exit 1
