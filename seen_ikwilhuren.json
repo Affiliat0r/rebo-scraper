@@ -68,7 +68,7 @@
   "title": "Appartement Jongeneelstraat 79"
  },
  "https://ikwilhuren.nu/object/utrecht-3513de-153-korenschoofstraat-107f0417e515616e56d7b61f827137a6/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Korenschoofstraat 153"
  },
  "https://ikwilhuren.nu/object/utrecht-3513de-33-korenschoofstraat-0463c65f2f709d61cab0ddbd559ba9aa/": {
@@ -380,7 +380,7 @@
   "title": "Appartement Musicallaan 187"
  },
  "https://ikwilhuren.nu/object/utrecht-3543ec-277-musicallaan-8d4ed5e737a6b1ba3f7a898c031dc48f/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Musicallaan 277"
  },
  "https://ikwilhuren.nu/object/utrecht-3543ec-325-musicallaan-8d271c992501edcd70bbb1cc62e4698f/": {
