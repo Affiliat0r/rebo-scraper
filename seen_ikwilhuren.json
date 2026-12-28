@@ -8,11 +8,11 @@
   "title": "Celsius 3"
  },
  "https://ikwilhuren.nu/object/utrecht-3511bn-52-hollandse-toren-86414cb18b4b0e11c43e96e2498a4976/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Hollandse Toren 52"
  },
  "https://ikwilhuren.nu/object/utrecht-3511wh-18-vredenburgplein-0d64c17cc53c4f69306124897c3ce2a9/": {
-  "free": null,
+  "free": true,
   "title": "Eengezinswoning Vredenburgplein 18"
  },
  "https://ikwilhuren.nu/object/utrecht-3511wh-33-vredenburgplein-c45b1a9d51fc758555eefef86a3bd4c1/": {
@@ -80,7 +80,7 @@
   "title": "Appartement Korenschoofstraat 57"
  },
  "https://ikwilhuren.nu/object/utrecht-3513de-81-korenschoofstraat-740b7aba556923c5f066acd09a8d43c5/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Korenschoofstraat 81"
  },
  "https://ikwilhuren.nu/object/utrecht-3513dg-60-korenschoofstraat-754ac3d841c1bbfc9446194ba511f849/": {
@@ -88,7 +88,7 @@
   "title": "Appartement Korenschoofstraat 60"
  },
  "https://ikwilhuren.nu/object/utrecht-3513dg-62-korenschoofstraat-016734fc9a3c1819090901bd9c98be18/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Korenschoofstraat 62"
  },
  "https://ikwilhuren.nu/object/utrecht-3513dg-66-korenschoofstraat-4cd80027b6106fbe85d5ae3b2c582255/": {
@@ -156,7 +156,7 @@
   "title": "Appartement Van Sijpesteijnkade 63"
  },
  "https://ikwilhuren.nu/object/utrecht-3521da-17-rolderdiephof-3f825aff3425db3f753cd32fd2c52070/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Rolderdiephof 17"
  },
  "https://ikwilhuren.nu/object/utrecht-3521da-5-rolderdiephof-b2afd0a09d5cbd6b7c927af50f463e14/": {
@@ -168,7 +168,7 @@
   "title": "Appartement Rolderdiephof 6"
  },
  "https://ikwilhuren.nu/object/utrecht-3521db-104-rolderdiephof-924585442f10becdb139afabdf49183f/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Rolderdiephof 104"
  },
  "https://ikwilhuren.nu/object/utrecht-3521db-117-rolderdiephof-58bf161208574b3ea639132a9b488cd7/": {
@@ -188,7 +188,7 @@
   "title": "Appartement Rolderdiephof 80"
  },
  "https://ikwilhuren.nu/object/utrecht-3521db-91-rolderdiephof-dde702c2b092f675c3339501b4b20c5a/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Rolderdiephof 91"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dk-59-eelderdiephof-2a4e8741ada6ef7db10282eedef31bbb/": {
@@ -236,7 +236,7 @@
   "title": "Appartement Twellosebeeklaan 34"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dv-150-twellosebeeklaan-ed1826cd8c2a9e39af299f2c81673870/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Twellosebeeklaan 150"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dv-168-twellosebeeklaan-784f4ad4bd0589a0e336be98698364c0/": {
@@ -244,7 +244,7 @@
   "title": "Appartement Twellosebeeklaan 168"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dv-92-twellosebeeklaan-87824fb2c6e480eecac08a630e5d1d02/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Twellosebeeklaan 92"
  },
  "https://ikwilhuren.nu/object/utrecht-3525ab-87-e-t-goylaan-c6a44962084697d1b06d92b2e73c7536/": {
@@ -296,7 +296,7 @@
   "title": "Appartement Shakespearehof 59"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jc-195-schonberglaan-b6ee17c63a926f7991fe7545c1baef49/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Schonberglaan 195"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jc-219-schonberglaan-5471ec439ac62239a166874911ca2d7b/": {
@@ -392,11 +392,11 @@
   "title": "Appartement Musicallaan 365"
  },
  "https://ikwilhuren.nu/object/utrecht-3543ed-447-musicallaan-3b357aee362d40c127c86512dfcb5d86/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Musicallaan 447"
  },
  "https://ikwilhuren.nu/object/utrecht-3543eg-39-lloyd-webberhof-703f09ef368b25848f13b221cebd862e/": {
-  "free": null,
+  "free": true,
   "title": "Eengezinswoning Lloyd Webberhof 39"
  },
  "https://ikwilhuren.nu/object/utrecht-3543eh-20-lloyd-webberhof-0e0ff8c6d0251ac9aa029f40dd7465b5/": {
@@ -412,7 +412,7 @@
   "title": "Appartement Sonny Rollinsstraat 103"
  },
  "https://ikwilhuren.nu/object/utrecht-3544ct-13-melissekade-4a517942462ae6ad2ef23a8e83842da0/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Melissekade 13"
  },
  "https://ikwilhuren.nu/object/utrecht-3544ct-34-melissekade-2980a69b3492e10b0a47b9d1bc55cc9e/": {
@@ -424,7 +424,7 @@
   "title": "Appartement Melissekade 52"
  },
  "https://ikwilhuren.nu/object/utrecht-3544ct-77-melissekade-541c28215d576c0567da81efbc97266f/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Melissekade 77"
  },
  "https://ikwilhuren.nu/object/utrecht-3544cx-260-melissekade-c0d069e4fdda55761fe2572acb9e00a6/": {
@@ -480,7 +480,7 @@
   "title": "Appartement Hogeweide 400"
  },
  "https://ikwilhuren.nu/object/utrecht-3544px-402-hogeweide-c4fe39e61cb4d80a0a082b0500c8992d/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Hogeweide 402"
  },
  "https://ikwilhuren.nu/object/utrecht-3544sg-330-houtrakgracht-2d1816971ba3a5e76b24738e4a429213/": {
@@ -504,11 +504,11 @@
   "title": "Appartement Nijenoord 117"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-119-nijenoord-8a96377b42677b89230afb51eb27e678/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Nijenoord 119"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-23-nijenoord-19d8b0b38978b5e256ab0c2c21955d45/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Nijenoord 23"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-361-nijenoord-9dfc42059191e9e0bdc144e9e3832902/": {
@@ -540,11 +540,11 @@
   "title": "Appartement Nijenoord 93"
  },
  "https://ikwilhuren.nu/object/utrecht-3552tl-10-13-jagerskade-a25ff034a09cdb73676db939bec5ac8f/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Jagerskade 10 13"
  },
  "https://ikwilhuren.nu/object/utrecht-3552tl-12-18-jagerskade-bbbbb1cfcceb780b72e977c015140b28/": {
-  "free": null,
+  "free": true,
   "title": "Appartement Jagerskade 12 18"
  },
  "https://ikwilhuren.nu/object/utrecht-3554ba-21-koppestokstraat-66d4ccd90569e0ea2ec0cf8c5bde00fb/": {
