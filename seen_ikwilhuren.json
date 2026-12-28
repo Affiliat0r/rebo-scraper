@@ -148,7 +148,7 @@
   "title": "Appartement Van Sijpesteijnkade 395"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-509-van-sijpesteijnkade-b5fcefe6174722dc4de9d3f064ce242e/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Van Sijpesteijnkade 509"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-63-van-sijpesteijnkade-aa920a98e87b36b525cefc0259e066c0/": {
@@ -460,7 +460,7 @@
   "title": "Eengezinswoning Nachtvlinderplantsoen 19"
  },
  "https://ikwilhuren.nu/object/utrecht-3544dz-30-nachtvlinderplantsoen-1cb9cc76a00f3ac7c4840ae3854b37f6/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Nachtvlinderplantsoen 30"
  },
  "https://ikwilhuren.nu/object/utrecht-3544mn-336-a-parkzichtlaan-0dcb0cdaa56f9cd1aeec45e28428679f/": {
@@ -588,7 +588,7 @@
   "title": "Eengezinswoning Burgermeester Norbruispad 33"
  },
  "https://ikwilhuren.nu/object/utrecht-3561vl-118-h-taagdreef-dc0c2dec9a2dd462751b739329c1aa58/": {
-  "free": null,
+  "free": false,
   "title": "Taagdreef 118 H"
  },
  "https://ikwilhuren.nu/object/utrecht-3561xa-94-vader-rijndreef-e850b3274a9b15fcdfb6622b880c2d64/": {
