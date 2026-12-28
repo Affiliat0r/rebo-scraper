@@ -404,7 +404,7 @@
   "title": "Eengezinswoning Lloyd Webberhof 39"
  },
  "https://ikwilhuren.nu/object/utrecht-3543eh-20-lloyd-webberhof-0e0ff8c6d0251ac9aa029f40dd7465b5/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Lloyd Webberhof 20"
  },
  "https://ikwilhuren.nu/object/utrecht-3543eh-38-lloyd-webberhof-1d9bc3506ebb2a4b0f993b3415b32ac4/": {
@@ -472,7 +472,7 @@
   "title": "Appartement Hogeweide 316"
  },
  "https://ikwilhuren.nu/object/utrecht-3544pw-352-hogeweide-9fb56c4c04c5add744bee609ff634963/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Hogeweide 352"
  },
  "https://ikwilhuren.nu/object/utrecht-3544pw-380-hogeweide-b39f06cfaddca85c3a96bd7e12fc8306/": {
