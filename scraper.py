@@ -248,22 +248,33 @@ def check(seen):
     return seen, changed
 
 
+def load_ikw():
+    seen = load_json(IKW_FILE)
+    # oud formaat {url: titel}; free = te huur (None: nog onbekend)
+    return seen and {u: v if isinstance(v, dict) else {"title": v, "free": None} for u, v in seen.items()}
+
+
 def check_ikw(seen):
-    """ikwilhuren.nu: nieuwste aanbod, zelf filteren op plaats. Geeft (seen, gewijzigd) terug."""
+    """ikwilhuren.nu: aanbod lezen, zelf filteren op plaats. Geeft (seen, gewijzigd) terug."""
     cards = ikwilhuren.fetch_newest()
-    city = [c for c in cards if c["city"].lower() in CITIES]
-    log(f"ikwilhuren: {len(cards)} bekeken, {len(city)} in {'/'.join(CITY_NAMES)}")
-    if seen is None:  # geen state: huidige stand vastleggen, niet mailen
-        return {c["url"]: c["title"] for c in city}, True
-    # niet (meer) beschikbaar: niet melden en ook niet onthouden, dan volgt de mail zodra hij te huur is
-    found = list({c["url"]: c for c in city if c["url"] not in seen
-                  and not c["status"].startswith(("Gereserveerd", "Verhuurd"))}.values())
-    for c in found:
-        log(f"ikwilhuren nieuw: {c['title']} | {c['place']} | {c['price']} | {c['status']} | pagina {c.get('page')}")
-    if not found:
-        return seen, False
-    send_mail(found, "ikwilhuren", "Nieuw bij ikwilhuren.nu (MVGM):")  # faalt dit: volgende minuut opnieuw
-    return {**seen, **{c["url"]: c["title"] for c in found}}, True
+    city = {c["url"]: c for c in cards if c["city"].lower() in CITIES}
+    log(f"ikwilhuren: {len(cards)} bekeken (pagina {','.join(str(p) for p in sorted({c.get('page', 0) for c in cards}))}), "
+        f"{len(city)} in {'/'.join(CITY_NAMES)}")
+    new, found, silent = dict(seen or {}), [], seen is None  # geen state: vastleggen, niet mailen
+    for u, c in city.items():
+        free = not c["status"].startswith(("Gereserveerd", "Verhuurd"))
+        prev = new.get(u)
+        if prev and prev["free"] == free:
+            continue
+        new[u] = {"title": c["title"], "free": free}
+        if not free or silent or (prev and prev["free"] is None):
+            continue
+        back = " (weer beschikbaar)" if prev else ""
+        log(f"ikwilhuren nieuw{back}: {c['title']} | {c['place']} | {c['price']} | {c['status']} | pagina {c.get('page')}")
+        found.append({**c, "status": c["status"] + back})
+    if found:
+        send_mail(found, "ikwilhuren", "Nieuw bij ikwilhuren.nu (MVGM):")  # faalt dit: volgende minuut opnieuw
+    return new, silent or new != seen
 
 
 def dispatch_next():
@@ -317,7 +328,7 @@ def main():
     end = time.time() + run_for
     keepalive()
     seen = load_seen()
-    seen_ikw = load_json(IKW_FILE)
+    seen_ikw = load_ikw()
     dispatched, handover = False, None
     while True:
         start = time.time()
