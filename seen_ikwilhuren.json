@@ -196,7 +196,7 @@
   "title": "Appartement Eelderdiephof 59"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dk-9-eelderdiephof-e9f5d0c824d5ac35b83d13d212783503/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Eelderdiephof 9"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dk-97-eelderdiephof-5ac60aaac993b884da745cf2f86a7e9a/": {
@@ -228,7 +228,7 @@
   "title": "Appartement Twellosebeeklaan 485"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dt-10-twellosebeeklaan-f0ad2c968f9ecff775e9386301d884ab/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Twellosebeeklaan 10"
  },
  "https://ikwilhuren.nu/object/utrecht-3521dt-28-twellosebeeklaan-70cd660d41581141c06edde35ef67ff2/": {
@@ -280,7 +280,7 @@
   "title": "Appartement Kanaalstraat 30 B"
  },
  "https://ikwilhuren.nu/object/utrecht-3531ck-34-c-kanaalstraat-40c6c0e2305b43cd03d59bf58903212a/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Kanaalstraat 34 C"
  },
  "https://ikwilhuren.nu/object/utrecht-3533cz-24-shakespearehof-f08f29b71c24079ba6b5a9973fee544c/": {
