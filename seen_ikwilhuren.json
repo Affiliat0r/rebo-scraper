@@ -376,7 +376,7 @@
   "title": "Appartement Louis Armstronglaan 356"
  },
  "https://ikwilhuren.nu/object/utrecht-3543eb-374-louis-armstronglaan-14e19b9991f88aecd5d6be172baebfd9/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Louis Armstronglaan 374"
  },
  "https://ikwilhuren.nu/object/utrecht-3543ec-187-musicallaan-58001136010ebe52f134ee10a31b99f7/": {
@@ -584,7 +584,7 @@
   "title": "Eengezinswoning Goudesteinlaan 76"
  },
  "https://ikwilhuren.nu/object/utrecht-3555zb-33-burgermeester-norbruispad-f769b4b721a9c82d65787dfae985dcf7/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Burgermeester Norbruispad 33"
  },
  "https://ikwilhuren.nu/object/utrecht-3561vl-118-h-taagdreef-dc0c2dec9a2dd462751b739329c1aa58/": {
