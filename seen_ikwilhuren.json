@@ -448,7 +448,7 @@
   "title": "Appartement Vuurvlindersingel 375"
  },
  "https://ikwilhuren.nu/object/utrecht-3544dd-14-bladvlinder-2ade23eed2d36b1551c7b88750b6096f/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Bladvlinder 14"
  },
  "https://ikwilhuren.nu/object/utrecht-3544dl-13-wapendragervlinder-432c50b1aae98e01df87e2b5146919eb/": {
@@ -640,7 +640,7 @@
   "title": "Appartement Haflingerstraat 62"
  },
  "https://ikwilhuren.nu/object/vleuten-3452kg-28-moerasvaren-8c29078d9fcc5482bdf1b9468d182e7c/": {
-  "free": null,
+  "free": false,
   "title": "Eengezinswoning Moerasvaren 28"
  },
  "https://ikwilhuren.nu/object/vleuten-3452mb-232-voor-de-burchten-4501004fe403474d72c230a35737923e/": {
