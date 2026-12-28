@@ -270,7 +270,7 @@ def check_ikw(seen):
         if not free or silent or (prev and prev["free"] is None):
             continue
         back = " (weer beschikbaar)" if prev else ""
-        log(f"ikwilhuren nieuw{back}: {c['title']} | {c['place']} | {c['price']} | {c['status']} | pagina {c.get('page')}")
+        log(f"ikwilhuren nieuw{back}: {c['title']} | {c['place']} | {c['price']} | {c['status']} | {'pagina ' + str(c['page']) if c.get('page') else 'homepage'}")
         found.append({**c, "status": c["status"] + back})
     if found:
         send_mail(found, "ikwilhuren", "Nieuw bij ikwilhuren.nu (MVGM):")  # faalt dit: volgende minuut opnieuw

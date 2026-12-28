@@ -1,13 +1,13 @@
 """ikwilhuren.nu (MVGM): nieuwe huurwoningen in de gekozen plaatsen.
 
-De site heeft geen bruikbaar plaatsfilter via GET, dus we lezen het landelijke aanbod
-(eerst alles wat "Te huur" is, grofweg nieuwste eerst) en filteren zelf op plaats.
-Nieuwe woningen komen NIET altijd op pagina 1: in december 2026 stond bijna 1 op de 3
-alleen op pagina 2 of 3. Daarom elke minuut 5 verzoeken (~11 KB per stuk):
-- pagina 1, en pagina 2 of 3 om en om: de nieuwste 30 dus binnen 2 minuten;
-- 2 pagina's uit de rest van het "Te huur"-aanbod (~10 minuten per ronde);
-- 1 pagina uit gereserveerd/verhuurd (~1 uur per ronde), om te zien wat weer vrijkomt.
-Weigert de site (HTTP 403/429), dan een kwartier alleen pagina 1.
+De homepage toont vrijwel alles wat "Te huur" is in een keer (gemeten: 265 van ~282, 42 KB),
+dus die halen we elke minuut op. Een paar woningen ontbreken daar; die vinden we via de
+gewone lijst. Samen 3 verzoeken per minuut:
+- de homepage;
+- lijstpagina 1, 2 of 3 om de beurt;
+- 1 diepere lijstpagina: 2 van de 3 keer uit "Te huur" (~40 minuten per ronde), 1 van de 3
+  keer uit gereserveerd/verhuurd (~3 uur), om te zien wat later weer vrijkomt.
+Weigert de site (HTTP 403/429), dan een kwartier alleen de homepage.
 Live data: Cloudflare cachet deze pagina niet (cf-cache-status: DYNAMIC, no-store).
 """
 import gzip
@@ -20,8 +20,9 @@ import urllib.request
 SITE = "https://ikwilhuren.nu"
 LIST_URL = SITE + "/aanbod/"  # standaardvolgorde = nieuwste eerst (het label "aanbodDESC" doet het omgekeerde)
 SWEEP_START = 4         # na de pagina's die al vaak bekeken worden
+HOME_MIN = 50           # minder woningen op de homepage = layout gewijzigd
 PAUSE = 15              # controles zonder extra pagina's na een weigering
-STATE = {"n": 0, "sweep": SWEEP_START, "rest": None, "last": 85, "pause": 0, "error": None}  # alleen in geheugen
+STATE = {"n": 0, "sweep": SWEEP_START, "rest": None, "start_rest": None, "last": 85, "pause": 0, "error": None}  # alleen in geheugen
 
 
 class Refused(RuntimeError):
@@ -105,44 +106,54 @@ def _page(page, tries=3):
     return [{**c, "page": page} for c in got]
 
 
-def fetch_newest():
-    """Pagina 1 (een fout daar = controle mislukt) plus extra pagina's. Een fout op een extra
-    pagina komt in STATE["error"], zodat de woningen van pagina 1 gewoon gemeld worden."""
-    n, STATE["n"], STATE["error"] = STATE["n"], STATE["n"] + 1, None
-    cards = _page(1)
-    if n < STATE["pause"]:
-        STATE["error"] = "ikwilhuren.nu weigerde extra pagina's; tijdelijk alleen pagina 1"
-        return cards
+def _home():
+    got = parse(_get(SITE + "/"))
+    if len(got) < HOME_MIN or not any(_POSTCODE.match(c["place"]) for c in got):
+        raise RuntimeError(f"ikwilhuren: maar {len(got)} leesbare woningen op de homepage (layout gewijzigd?)")
+    return [{**c, "page": 0} for c in got]
 
-    def extra(page):
-        time.sleep(1)
+
+def _deep(n):
+    """Een diepere lijstpagina; schuift de rondes door."""
+    if n % 3 == 2 and STATE["rest"]:
+        page = STATE["rest"]
         got = _page(page, tries=1)
-        cards.extend(got)
+        STATE["rest"] = page + 1 if page < STATE["last"] else STATE["start_rest"]
         return got
+    page = STATE["sweep"]
+    got = _page(page, tries=1)
+    if any(c["status"] == "Te huur" for c in got) and page < STATE["last"]:
+        STATE["sweep"] = page + 1
+    else:  # voorbij het "Te huur"-aanbod
+        STATE["sweep"], STATE["start_rest"] = SWEEP_START, page
+        STATE["rest"] = STATE["rest"] or page
+        print(time.strftime("%H:%M:%S"), f"ikwilhuren: ronde te huur klaar (t/m pagina {page})", flush=True)
+    return got
 
-    try:
-        for page in ((2, 3) if n == 0 else (2 + n % 2,)):
-            extra(page)
-        for _ in range(2):
-            page = STATE["sweep"]
-            if any(c["status"] == "Te huur" for c in extra(page)) and page < STATE["last"]:
-                STATE["sweep"] += 1
-            else:  # voorbij het "Te huur"-aanbod
-                print(time.strftime("%H:%M:%S"), f"ikwilhuren: ronde te huur klaar (t/m pagina {page})", flush=True)
-                STATE["sweep"] = SWEEP_START
-                STATE["rest"] = STATE["rest"] or page
-                STATE["start_rest"] = page
-        if STATE["rest"]:
-            extra(STATE["rest"])
-            STATE["rest"] += 1
-            if STATE["rest"] > STATE["last"]:
-                print(time.strftime("%H:%M:%S"), f"ikwilhuren: ronde overig klaar (t/m pagina {STATE['last']})", flush=True)
-                STATE["rest"] = STATE["start_rest"]
-    except Exception as e:
-        if isinstance(e, Refused):
-            STATE["pause"] = n + 1 + PAUSE
-        STATE["error"] = str(e)
-        print(time.strftime("%H:%M:%S"), f"WARN ikwilhuren extra pagina: {e}", flush=True)
+
+def fetch_newest():
+    """Homepage plus twee lijstpagina's. Mislukt een deel, dan melden we wat wel lukte en staat
+    de fout in STATE["error"]; mislukt alles, dan een exception."""
+    n, STATE["n"], STATE["error"] = STATE["n"], STATE["n"] + 1, None
+    steps = [_home]
+    if n < STATE["pause"]:
+        STATE["error"] = "ikwilhuren.nu weigerde verzoeken; tijdelijk alleen de homepage"
+    else:
+        steps += [lambda: _page(1 + n % 3, tries=1), lambda: _deep(n)]
+    cards = []
+    for i, step in enumerate(steps):
+        if i:
+            time.sleep(1)
+        try:
+            cards += step()
+        except Exception as e:
+            STATE["error"] = str(e)
+            print(time.strftime("%H:%M:%S"), f"WARN ikwilhuren: {e}", flush=True)
+            if isinstance(e, Refused):
+                STATE["pause"] = n + 1 + PAUSE
+                break
+    if not cards:
+        raise RuntimeError(STATE["error"])
     return cards
 
 
