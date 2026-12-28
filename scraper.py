@@ -189,7 +189,7 @@ def health(source, error=None, now=None):
             _send(f"Scraper: {source} werkt al {round((now - h['since']) / 60)} minuten niet",
                   f"De controle van {source} mislukt sinds {time.strftime('%H:%M UTC', time.gmtime(h['since']))}.\n"
                   f"Laatste fout: {error}\n\n"
-                  "Zolang dit duurt, worden nieuwe woningen van deze bron niet gemeld. "
+                  "Zolang dit duurt, worden nieuwe woningen van deze bron niet of niet allemaal gemeld. "
                   "De andere bron werkt gewoon door. Je krijgt een mail zodra het weer werkt.\n")
             h["warned"] = True
             log(f"{source}: waarschuwingsmail verstuurd")
@@ -252,12 +252,14 @@ def check_ikw(seen):
     """ikwilhuren.nu: nieuwste aanbod, zelf filteren op plaats. Geeft (seen, gewijzigd) terug."""
     cards = ikwilhuren.fetch_newest()
     city = [c for c in cards if c["city"].lower() in CITIES]
-    log(f"ikwilhuren: {len(cards)} nieuwste bekeken, {len(city)} in {'/'.join(CITY_NAMES)}")
+    log(f"ikwilhuren: {len(cards)} bekeken, {len(city)} in {'/'.join(CITY_NAMES)}")
     if seen is None:  # geen state: huidige stand vastleggen, niet mailen
         return {c["url"]: c["title"] for c in city}, True
-    found = [c for c in city if c["url"] not in seen]
+    # niet (meer) beschikbaar: niet melden en ook niet onthouden, dan volgt de mail zodra hij te huur is
+    found = list({c["url"]: c for c in city if c["url"] not in seen
+                  and not c["status"].startswith(("Gereserveerd", "Verhuurd"))}.values())
     for c in found:
-        log(f"ikwilhuren nieuw: {c['title']} | {c['place']} | {c['price']} | {c['status']}")
+        log(f"ikwilhuren nieuw: {c['title']} | {c['place']} | {c['price']} | {c['status']} | pagina {c.get('page')}")
     if not found:
         return seen, False
     send_mail(found, "ikwilhuren", "Nieuw bij ikwilhuren.nu (MVGM):")  # faalt dit: volgende minuut opnieuw
@@ -330,7 +332,7 @@ def main():
             seen_ikw, changed = check_ikw(seen_ikw)
             if changed:
                 save_seen(seen_ikw, IKW_FILE)
-            health("ikwilhuren.nu")
+            health("ikwilhuren.nu", ikwilhuren.STATE["error"])
         except Exception as e:  # los van Rebo: storing bij de ene bron raakt de andere niet
             log(f"ERROR ikwilhuren: {type(e).__name__}: {e}")
             health("ikwilhuren.nu", f"{type(e).__name__}: {e}")

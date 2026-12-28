@@ -15,9 +15,9 @@ bijgekomen. Zo ja, dan gaat er een mail naar de adressen in het secret `MAIL_TO`
   Is een woning >2 uur uit het aanbod verdwenen en komt hij terug, dan volgt opnieuw een mail.
   Gaat een bekende woning weer naar "Te huur" (bijvoorbeeld na "Onder optie"), dan volgt een mail
   met "(weer beschikbaar)".
-- ikwilhuren.nu: de site heeft geen plaatsfilter via een gewone URL, maar zet het nieuwste aanbod
-  standaard bovenaan. Elke minuut wordt pagina 1 opgehaald (10 nieuwste woningen landelijk, ~11 KB
-  gzip) en zelf op plaats gefilterd. Zijn er meer dan 10 nieuwe tegelijk, dan bladert hij door.
+- ikwilhuren.nu: geen plaatsfilter via een gewone URL, dus de scraper leest het landelijke aanbod en
+  filtert zelf. Nieuwe woningen komen niet altijd op pagina 1. Daarom elke minuut 3 verzoeken: pagina 1,
+  pagina 2 of 3 (om en om) en een vangnet dat de rest van het "Te huur"-aanbod afloopt (~20 minuten).
   Live data (Cloudflare cachet die pagina niet). Gemelde woningen staan in `seen_ikwilhuren.json`.
 - Werkt een bron een uur lang onafgebroken niet (site onbereikbaar, of opmaak gewijzigd zodat er
   niets meer uit te lezen is), dan komt er één waarschuwingsmail, en een mail zodra hij weer werkt.

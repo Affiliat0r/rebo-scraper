@@ -1,23 +1,24 @@
 """ikwilhuren.nu (MVGM): nieuwe huurwoningen in de gekozen plaatsen.
 
-De site heeft geen bruikbaar plaatsfilter via GET (het zoekformulier werkt met een
-straal rond een punt en een sessie), maar standaard staat het nieuwste aanbod
-bovenaan. Elke minuut halen we dus pagina 1 van het landelijke aanbod (10 woningen,
-~11 KB gzip), en filteren zelf op plaats. Staat er op een pagina niets wat we deze
-run al eerder zagen, dan zijn er >10 nieuwe tegelijk en bladeren we door.
+De site heeft geen bruikbaar plaatsfilter via GET, dus we lezen het landelijke aanbod
+(eerst alles wat "Te huur" is, grofweg nieuwste eerst) en filteren zelf op plaats.
+Nieuwe woningen komen NIET altijd op pagina 1: in december 2026 stond bijna 1 op de 3
+alleen op pagina 2 of 3. Daarom elke minuut 3 verzoeken (~11 KB per stuk):
+pagina 1, pagina 2 of 3 (om en om, dus top 30 binnen 2 minuten), en een vangnet dat
+pagina voor pagina de rest van het "Te huur"-aanbod afloopt (~20 minuten per ronde).
 Live data: Cloudflare cachet deze pagina niet (cf-cache-status: DYNAMIC, no-store).
 """
 import gzip
 import html
 import re
 import time
+import urllib.error
 import urllib.request
 
 SITE = "https://ikwilhuren.nu"
 LIST_URL = SITE + "/aanbod/"  # standaardvolgorde = nieuwste eerst (het label "aanbodDESC" doet het omgekeerde)
-MAX_PAGES = 5           # per controle doorbladeren als alles op een pagina nieuw is
-START_PAGES = 3         # bij de start van een run (nog niets "eerder gezien")
-TOP = set()             # alle URL's die deze run in de nieuwste-lijst stonden (geheugen)
+SWEEP_START = 4         # het vangnet begint na de pagina's die al vaak bekeken worden
+STATE = {"n": 0, "sweep": SWEEP_START, "error": None}  # alleen in geheugen
 
 _CARD = re.compile(r'<div class="card card-woning')
 _POSTCODE = re.compile(r"^\d{4}\s?[A-Z]{2}\s+(.+)$")
@@ -34,11 +35,15 @@ def _get(url, tries=3):
                 if r.headers.get("Content-Encoding") == "gzip":
                     body = gzip.decompress(body)
                 return body.decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 429):  # de site weigert: niet doordrukken, volgende minuut weer
+                raise RuntimeError(f"ikwilhuren.nu weigert het verzoek (HTTP {e.code})")
+            err = f"HTTP {e.code}"
         except Exception as e:
             err = f"{type(e).__name__}: {e}"
         print(time.strftime("%H:%M:%S"), f"ikwilhuren poging {attempt} mislukt: {err}", flush=True)
         time.sleep(3 * attempt)
-    raise RuntimeError("ikwilhuren.nu niet bereikbaar")
+    raise RuntimeError(f"ikwilhuren.nu niet bereikbaar ({err})")
 
 
 def _text(s):
@@ -79,22 +84,35 @@ def parse(page):
     return cards
 
 
+def _page(page, tries=3):
+    got = parse(_get(LIST_URL + (f"?page={page}" if page > 1 else ""), tries))
+    if not got:
+        raise RuntimeError(f"ikwilhuren gaf 0 woningen op pagina {page} (layout gewijzigd?)")
+    if not any(_POSTCODE.match(c["place"]) for c in got):
+        raise RuntimeError("ikwilhuren: geen plaatsnamen meer te lezen (layout gewijzigd?)")
+    return [{**c, "page": page} for c in got]
+
+
 def fetch_newest():
-    """Nieuwste woningen (landelijk), genoeg pagina's om alles sinds de vorige controle te zien."""
-    cards, limit = [], (MAX_PAGES if TOP else START_PAGES)
-    for page in range(1, limit + 1):
-        got = parse(_get(LIST_URL + (f"?page={page}" if page > 1 else "")))
-        if not got:
-            if page == 1:
-                raise RuntimeError("ikwilhuren gaf 0 woningen (layout gewijzigd?)")
-            break
-        if page == 1 and not any(_POSTCODE.match(c["place"]) for c in got):
-            raise RuntimeError("ikwilhuren: geen plaatsnamen meer te lezen (layout gewijzigd?)")
+    """Pagina 1 (een fout daar = controle mislukt) plus extra pagina's. Een fout op een extra
+    pagina komt in STATE["error"], zodat de woningen van pagina 1 gewoon gemeld worden."""
+    n, STATE["n"], STATE["error"] = STATE["n"], STATE["n"] + 1, None
+    cards = _page(1)
+    try:
+        for page in ((2, 3) if n == 0 else (2 + n % 2,)):
+            time.sleep(1)
+            cards += _page(page, tries=1)
+        time.sleep(1)
+        got = _page(STATE["sweep"], tries=1)
         cards += got
-        known = any(c["url"] in TOP for c in got)
-        if TOP and known:
-            break
-    TOP.update(c["url"] for c in cards)
+        if any(c["status"] == "Te huur" for c in got) and STATE["sweep"] < 100:
+            STATE["sweep"] += 1
+        else:  # voorbij het "Te huur"-aanbod
+            print(time.strftime("%H:%M:%S"), f"ikwilhuren: vangnet rond (t/m pagina {STATE['sweep']})", flush=True)
+            STATE["sweep"] = SWEEP_START
+    except Exception as e:
+        STATE["error"] = str(e)
+        print(time.strftime("%H:%M:%S"), f"WARN ikwilhuren extra pagina: {e}", flush=True)
     return cards
 
 
