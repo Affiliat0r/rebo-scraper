@@ -60,7 +60,7 @@
   "title": "Appartement Jongeneelstraat 16"
  },
  "https://ikwilhuren.nu/object/utrecht-3513dc-73-jongeneelstraat-b0a70bf0f52fece97def342c6788cbb6/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Jongeneelstraat 73"
  },
  "https://ikwilhuren.nu/object/utrecht-3513dc-79-jongeneelstraat-c22d9cfa14059d426069b836ed614f58/": {
@@ -72,7 +72,7 @@
   "title": "Appartement Korenschoofstraat 153"
  },
  "https://ikwilhuren.nu/object/utrecht-3513de-33-korenschoofstraat-0463c65f2f709d61cab0ddbd559ba9aa/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Korenschoofstraat 33"
  },
  "https://ikwilhuren.nu/object/utrecht-3513de-57-korenschoofstraat-5f923d42fc2e18b15c6beea81562aa24/": {
@@ -96,7 +96,7 @@
   "title": "Appartement Korenschoofstraat 66"
  },
  "https://ikwilhuren.nu/object/utrecht-3513dh-35-zijdebalenstraat-1cb7e404a9d2bffae9f5f4a21c50bf4f/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Zijdebalenstraat 35"
  },
  "https://ikwilhuren.nu/object/utrecht-3513dh-43-zijdebalenstraat-1abbb8485a6544a85a50d42a786f621d/": {
@@ -352,7 +352,7 @@
   "title": "Appartement Tussenbusstraat 474"
  },
  "https://ikwilhuren.nu/object/utrecht-3534bm-56-tussenbusstraat-a78784401d0f5f6e878f2775b39792dd/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Tussenbusstraat 56"
  },
  "https://ikwilhuren.nu/object/utrecht-3534bm-60-tussenbusstraat-308eb82dedaabedd69acd5515f2e6325/": {
@@ -464,7 +464,7 @@
   "title": "Eengezinswoning Nachtvlinderplantsoen 30"
  },
  "https://ikwilhuren.nu/object/utrecht-3544mn-336-a-parkzichtlaan-0dcb0cdaa56f9cd1aeec45e28428679f/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Parkzichtlaan 336 A"
  },
  "https://ikwilhuren.nu/object/utrecht-3544pw-316-hogeweide-3767d0d2c2f236b638d36041d716d4ce/": {
