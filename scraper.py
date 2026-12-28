@@ -2,8 +2,8 @@
 """Huurwoningen-scraper (gemeente Utrecht): Rebo en ikwilhuren.nu.
 
 Rebo: het CMS van Rebo (cms.rebogroep.nl), dezelfde JSON-API waaruit de website
-zelf het huuraanbod laadt. Die draait niet achter Vercel en heeft geen cache
-(Cache-Control: no-cache), dus de data is live en er is geen Decodo nodig.
+zelf het huuraanbod laadt. Die draait niet achter Vercel, dus er is geen Decodo
+nodig. Het CMS cachet wel per exacte URL; zie get_json.
 
 ikwilhuren.nu (MVGM): zie ikwilhuren.py.
 
@@ -21,6 +21,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from email.message import EmailMessage
+from email.utils import parsedate_to_datetime
 
 import ikwilhuren
 
@@ -31,6 +32,7 @@ SEEN_FILE = "seen.json"
 IKW_FILE = "seen_ikwilhuren.json"
 CITY_NAMES = [c.strip() for c in os.environ.get("CITIES", "Utrecht").split(",") if c.strip()]  # zoals in het CMS
 CITIES = [c.lower() for c in CITY_NAMES]
+MAX_AGE = 300  # ouder antwoord van het CMS (seconden) = verouderde cache, telt als fout
 ALERT_AFTER = 3600  # zo lang onafgebroken fouten bij een bron = waarschuwingsmail
 HEALTH = {}  # bron -> {"since": eerste fout, "warned": bool} (alleen in geheugen)
 GONE_AFTER = 2 * 3600  # zo lang weg uit het aanbod = van de site gehaald
@@ -44,17 +46,23 @@ def log(*a):
 
 
 def get_json(params, tries=3):
-    url = CMS_URL + "?" + urllib.parse.urlencode(params)
+    """Het CMS bewaart antwoorden per exacte URL, soms urenlang (ondanks no-cache). Daarom
+    krijgt elk verzoek een unieke parameter, en wordt de Date-header gecontroleerd."""
     for attempt in range(1, tries + 1):
+        url = CMS_URL + "?" + urllib.parse.urlencode({**params, "_": time.time_ns()})
         req = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "rebo-alert/1.0"})
         try:
             with urllib.request.urlopen(req, timeout=30) as r:
+                date = r.headers.get("Date")
+                age = time.time() - parsedate_to_datetime(date).timestamp() if date else 0
+                if age > MAX_AGE:
+                    raise RuntimeError(f"verouderd antwoord uit cache ({age / 60:.0f} minuten oud)")
                 return json.load(r)
         except Exception as e:  # netwerk, timeout, HTTP-fout, kapotte JSON
             err = f"{type(e).__name__}: {e}"
         log(f"poging {attempt} mislukt: {err}")
         time.sleep(3 * attempt)
-    raise RuntimeError("CMS niet bereikbaar")
+    raise RuntimeError(f"CMS gaf geen bruikbaar antwoord ({err})")
 
 
 def fetch_rentals():

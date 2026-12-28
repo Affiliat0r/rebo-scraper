@@ -6,8 +6,9 @@ bijgekomen. Zo ja, dan gaat er een mail naar de adressen in het secret `MAIL_TO`
 
 ## Hoe het werkt
 - Rebo: het CMS van Rebo (`cms.rebogroep.nl`), dezelfde JSON-API waaruit rebogroep.nl zelf het
-  huuraanbod laadt. Die draait niet achter Vercel en heeft geen cache, dus de data is live. Er is
-  geen Decodo of andere betaalde dienst nodig.
+  huuraanbod laadt. Die draait niet achter Vercel, dus er is geen Decodo of andere betaalde
+  dienst nodig. Het CMS bewaart antwoorden per exacte URL, soms urenlang. Daarom krijgt elk verzoek
+  een unieke parameter, en telt een antwoord ouder dan 5 minuten als storing.
 - Elke minuut één klein verzoek (~11 KB): alleen huurwoningen in de plaatsen uit `CITIES`, alleen
   de velden die voor de mail nodig zijn. Een nieuwe woning wordt binnen ~1 minuut gemeld.
 - Woningen die al gemeld zijn staan in `seen.json`. De workflow commit dat bestand bij wijzigingen.
