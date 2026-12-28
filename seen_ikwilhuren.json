@@ -436,7 +436,7 @@
   "title": "Appartement Melissekade 77"
  },
  "https://ikwilhuren.nu/object/utrecht-3544cx-260-melissekade-c0d069e4fdda55761fe2572acb9e00a6/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Melissekade 260"
  },
  "https://ikwilhuren.nu/object/utrecht-3544cx-271-melissekade-703fecf548a6a28148b0a22163723c8e/": {
@@ -484,7 +484,7 @@
   "title": "Appartement Hogeweide 380"
  },
  "https://ikwilhuren.nu/object/utrecht-3544px-400-hogeweide-148cbfe762dd5cf7d75fcf8975ebb707/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Hogeweide 400"
  },
  "https://ikwilhuren.nu/object/utrecht-3544px-402-hogeweide-c4fe39e61cb4d80a0a082b0500c8992d/": {
