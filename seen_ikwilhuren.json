@@ -164,7 +164,7 @@
   "title": "Appartement Rolderdiephof 5"
  },
  "https://ikwilhuren.nu/object/utrecht-3521da-6-rolderdiephof-6499f7919b4638b220a60040111a326d/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Rolderdiephof 6"
  },
  "https://ikwilhuren.nu/object/utrecht-3521db-104-rolderdiephof-924585442f10becdb139afabdf49183f/": {
@@ -348,7 +348,7 @@
   "title": "Appartement Tussenbusstraat 34"
  },
  "https://ikwilhuren.nu/object/utrecht-3534bm-474-tussenbusstraat-5523a4e5ec38d94452e35bbfada2a0e7/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Tussenbusstraat 474"
  },
  "https://ikwilhuren.nu/object/utrecht-3534bm-56-tussenbusstraat-a78784401d0f5f6e878f2775b39792dd/": {
