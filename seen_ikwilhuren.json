@@ -296,7 +296,7 @@
   "title": "Appartement Shakespearehof 36"
  },
  "https://ikwilhuren.nu/object/utrecht-3533cz-59-shakespearehof-9ca627457c7794084bd7aa7ca502fbce/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Shakespearehof 59"
  },
  "https://ikwilhuren.nu/object/utrecht-3533jc-195-schonberglaan-b6ee17c63a926f7991fe7545c1baef49/": {
@@ -444,7 +444,7 @@
   "title": "Appartement Vuurvlindersingel 355"
  },
  "https://ikwilhuren.nu/object/utrecht-3544db-375-vuurvlindersingel-8299793d8b1834922571d0382ff8e7a0/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Vuurvlindersingel 375"
  },
  "https://ikwilhuren.nu/object/utrecht-3544dd-14-bladvlinder-2ade23eed2d36b1551c7b88750b6096f/": {
