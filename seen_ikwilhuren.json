@@ -540,7 +540,7 @@
   "title": "Appartement Nijenoord 87"
  },
  "https://ikwilhuren.nu/object/utrecht-3552as-93-nijenoord-cf79576428e7f2ebb12e0be8c54de9c9/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Nijenoord 93"
  },
  "https://ikwilhuren.nu/object/utrecht-3552tl-10-13-jagerskade-a25ff034a09cdb73676db939bec5ac8f/": {
@@ -608,7 +608,7 @@
   "title": "Appartement Kaap Hoorndreef 56 D"
  },
  "https://ikwilhuren.nu/object/utrecht-3563av-58-e-kaap-hoorndreef-1ee91efaf77906126bf4e1202db4fd5f/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Kaap Hoorndreef 58 E"
  },
  "https://ikwilhuren.nu/object/utrecht-3563av-60-kaap-hoorndreef-bd60b4293bed0e58b800ec4cbbe99922/": {
