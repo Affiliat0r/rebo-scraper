@@ -112,7 +112,7 @@
   "title": "Appartement Van Sijpesteijnkade 11 E"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-111-van-sijpesteijnkade-585cf6d071cab72088942f8b42d2a781/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Van Sijpesteijnkade 111"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-121-van-sijpesteijnkade-c847ec3e06c2254ab77a556092a74003/": {
@@ -612,7 +612,7 @@
   "title": "Appartement Kaap Hoorndreef 58 E"
  },
  "https://ikwilhuren.nu/object/utrecht-3563av-60-kaap-hoorndreef-bd60b4293bed0e58b800ec4cbbe99922/": {
-  "free": null,
+  "free": false,
   "title": "Appartement Kaap Hoorndreef 60"
  },
  "https://ikwilhuren.nu/object/utrecht-3563av-62-e-kaap-hoorndreef-458bdf65fe094560f3fb283db0c234f4/": {
