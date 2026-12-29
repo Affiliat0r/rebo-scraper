@@ -124,7 +124,7 @@
   "title": "Appartement Van Sijpesteijnkade 17 H"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-189-van-sijpesteijnkade-ef79bb61089585a03611cdbb38248236/": {
-  "free": true,
+  "free": false,
   "title": "Appartement Van Sijpesteijnkade 189"
  },
  "https://ikwilhuren.nu/object/utrecht-3521ah-19-a-van-sijpesteijnkade-5b6618eb1efa761607769e2c58eabc89/": {
@@ -656,7 +656,7 @@
   "title": "Appartement Voor de Burchten 232"
  },
  "https://ikwilhuren.nu/object/vleuten-3452mb-244-voor-de-burchten-9ee2f6854a62f360094aa46d9ae50b75/": {
-  "free": true,
+  "free": false,
   "title": "Appartement Voor de Burchten 244"
  }
 }
