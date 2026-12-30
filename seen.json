@@ -86,6 +86,11 @@
   "status": "for_rent",
   "title": "Middenburcht 90, 3452 MT, Vleuten"
  },
+ "https://www.rebogroep.nl/aanbod/65a25972-7531-4ab2-b9bc-088a5b41e04c-operettelaan-681-3543-br-utrecht": {
+  "gone": false,
+  "status": "for_rent",
+  "title": "Operettelaan 681, 3543 BR, Utrecht"
+ },
  "https://www.rebogroep.nl/aanbod/6ae4ced9-7226-4423-b2eb-80e400a98dc4-pablo-picassostraat-478-3544-nx-utrecht": {
   "gone": true,
   "status": "on_option",
